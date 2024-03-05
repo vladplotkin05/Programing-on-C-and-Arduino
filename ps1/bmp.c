@@ -15,20 +15,131 @@ char* reverse(const char* text){
     }
     return result;
 }
-//char* vigenere_encrypt(const char* key, const char* text){}
+char* vigenere_encrypt(const char* key, const char* text){
+    char* new_key = (char*)malloc(strlen(text) / sizeof(char));
+    int a = 0;
+    for(int i = 0; i < strlen(text) / sizeof(char); i++){
+        if(isalpha(text[i])){
+             if(a == strlen(key)/sizeof(char)){
+            a = 0;
+        }
+        new_key[i] = toupper(key[a++]);
+        }
+       
+    }
+    
+    char* result = (char*)malloc(strlen(text) / sizeof(char));
+    
+      for(int i = 0; i < strlen(text) / sizeof(char); i++){
+        if(isalpha(text[i])){
+            result[i] = new_key[i] - 65 + toupper(text[i]);
+            
+            if(result[i] > 90){
+                result[i] = new_key[i] - 65 + toupper(text[i]) - 26;
+            }
+            printf("%d-65+ %d\n",new_key[i],text[i]);
+        }else{
+            result[i]=text[i];
+        }
+      }
+    free(new_key);    
+    return result;
 
-//char* vigenere_decrypt(const char* key, const char* text){}
 
-//unsigned char* bit_encrypt(const char* text){}
+}
 
-//char* bit_decrypt(const unsigned char* text){}
+char* vigenere_decrypt(const char* key, const char* text){
+        char* new_key = (char*)malloc(strlen(text) / sizeof(char));
+    int a = 0;
+    for(int i = 0; i < strlen(text) / sizeof(char); i++){
+        if(isalpha(text[i])){
+             if(a == strlen(key)/sizeof(char)){
+            a = 0;
+        }
+        new_key[i] = toupper(key[a++]);
+        }
+       
+    }
+    
+    char* result = (char*)malloc(strlen(text) / sizeof(char));
+    
+      for(int i = 0; i < strlen(text) / sizeof(char); i++){
+        if(isalpha(text[i])){
+            result[i] = toupper(text[i]) - (new_key[i] - 65);
+            
+            if(result[i] < 65){
+                result[i] = toupper(text[i]) - (new_key[i] - 65) + 26;
+            }
+            printf("%d+65- %d\n",new_key[i],text[i]);
+        }else{
+            result[i]=text[i];
+        }
+      }
+    free(new_key);    
+    return result;
+
+} 
+int* to_bits(int num){
+    int res[8];
+    for(int j = 7;j >= 0;j--){
+        res[j] = ((num%2) == 1);
+        num /= 2;
+    }
+    return res;
+}
+int to_int(int bits[8]){
+    int res=0;
+    return res;
+}
+unsigned char* bit_encrypt(const char* text){
+    // int a[8];
+    // int tmp;
+    // char* result = (unsigned char*)malloc(strlen(text) / sizeof(unsigned char));
+    // for(int i = 0; i < strlen(text)/sizeof(char); i++){
+    //     a=to_bits(text[i]);
+    //     tmp=a[0];
+    //     a[0]=a[1];
+    //     a[1]=tmp;
+    //     tmp=a[2];
+    //     a[2]=a[3];
+    //     a[3]=tmp;
+    //     for(int j=4;j<8;++j){
+    //         a[j]=a[j-4]^a[j];
+    //     }
+    //     result[i]=to_int(a);
+    // }
+    return NULL;
+}
+
+char* bit_decrypt(const unsigned char* text){
+//    char* result = (char*)malloc(strlen(text) / sizeof(char));
+//     for(int i = 0; i < strlen(text)/sizeof(unsigned char); i++){
+//          char a = 0;
+//         for(int j = 0; j < 8; j++){
+//             a = a * 2 + bytes[i][j];
+//         }
+//          result[i] = text[i];
+//     }
+//     text[strlen(text)/sizeof(unsigned char) - 1] = '\0';
+return NULL;
+}
+
 
 
 //unsigned char* bmp_encrypt(const char* key, const char* text){}
 
 
 //char* bmp_decrypt(const char* key, const unsigned char* text){}
-
+// int main(){
+//     unsigned char* encrypted;
+//     // basic test with long text
+//     encrypted = bit_encrypt("Hello world!");
+//     for(int i=0; i < 12;i++) {
+//         printf("%x ", encrypted[i]);
+//     //80 9c 95 95 96 11 bc 96 b9 95 9d 10
+//     }
+//     free(encrypted);
+// }
 
 
 
