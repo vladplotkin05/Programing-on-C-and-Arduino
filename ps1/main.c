@@ -8,7 +8,7 @@ char* encrypted;
 encrypted = vigenere_encrypt("CoMPuTeR", "Hello world!");
 printf("%s\n", encrypted);
 char* decrypted;
-decrypted = vigener_decrypt("CoMPuTeR", encrypted );
+decrypted = vigenere_decrypt("CoMPuTeR", encrypted );
 printf("%s\n", decrypted);
 
 unsigned char* encrypted1;a
