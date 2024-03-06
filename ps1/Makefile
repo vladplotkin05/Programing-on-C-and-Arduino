@@ -21,7 +21,3 @@ playfair.o: playfair.c
 clean:
 	rm -rf *.o $(OUTPUT)
 
-push:
-	astyle --mode=c --indent=spaces=4 *c
-	git commit -am"refaktoring"
-	git push

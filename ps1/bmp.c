@@ -9,10 +9,14 @@ char* reverse(const char* text){
     if( text == NULL){
         return NULL;
     }
-    char *result = (char*)calloc(strlen(text)/sizeof(char) , sizeof(char));
+    char *result = (char*)calloc(strlen(text)/sizeof(char) + 1, sizeof(char));
+        if (result == NULL) {
+        return NULL; 
+        }
     for(int i = 0; i < strlen(text)/sizeof(char); i++){
         result[(strlen(text)/sizeof(char)) - 1 - i] = toupper(text[i]);
     }
+    result[strlen(text)/sizeof(char) + 1] = '\0';
     return result;
 }
 char* vigenere_encrypt(const char* key, const char* text){
@@ -79,27 +83,27 @@ char* vigenere_decrypt(const char* key, const char* text){
     return result;
 
 } 
-int* to_bits(int num){
-        int *res = (int *)malloc(8 * sizeof(int));
-    if (res == NULL) {
-        return NULL;
-    }
-    for(int j = 7;j >= 0;j--){
-        res[j] = ((num%2) == 1);
-        num /= 2;
-    }
-    return res;
-}
-int to_int(int bits[8]){
-    int res=0;
-    return res;
-}
+// int* to_bits(int num){
+//         int *res = (int *)malloc(8 * sizeof(int));
+//     if (res == NULL) {
+//         return NULL;
+//     }
+//     for(int j = 7;j >= 0;j--){
+//         res[j] = ((num%2) == 1);
+//         num /= 2;
+//     }
+//     return res;
+// }
+// int to_int(int bits[8]){
+//     int res=0;
+//     return res;
+// }
 unsigned char* bit_encrypt(const char* text){
-    // int a[8];
+    // int *a;
     // int tmp;
-    // char* result = (unsigned char*)malloc(strlen(text) / sizeof(unsigned char));
+    // char* result = (char*)malloc(strlen(text) / sizeof(unsigned char));
     // for(int i = 0; i < strlen(text)/sizeof(char); i++){
-    //     a=to_bits(text[i]);
+    //     a = to_bits(text[i]);
     //     tmp=a[0];
     //     a[0]=a[1];
     //     a[1]=tmp;
@@ -134,14 +138,14 @@ return NULL;
 
 //char* bmp_decrypt(const char* key, const unsigned char* text){}
 // int main(){
-//     unsigned char* encrypted;
-//     // basic test with long text
-//     encrypted = bit_encrypt("Hello world!");
-//     for(int i=0; i < 12;i++) {
-//         printf("%x ", encrypted[i]);
+// encrypted = bit_encrypt("Hello world!");
+// for(int i=0; i < 12;i++) {
+//     printf("%x ", encrypted[i]);
 //     //80 9c 95 95 96 11 bc 96 b9 95 9d 10
-//     }
-//     free(encrypted);
+// }
+// char* reversed = reverse("Nic sme poveda nezastrelili ale sme doviedli dvoch vlkov a do mastale sme ich zatvorili ");
+// printf("%s\n", reversed);
+// free(encrypted);
 // }
 
 
