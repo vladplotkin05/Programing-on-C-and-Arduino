@@ -7,9 +7,20 @@ printf("%s\n", reversed);
 char* encrypted;
 encrypted = vigenere_encrypt("CoMPuTeR", "Hello world!");
 printf("%s\n", encrypted);
-encrypted = bit_encrypt("Hello world!");
+char* decrypted;
+decrypted = vigener_decrypt("CoMPuTeR", encrypted );
+printf("%s\n", decrypted);
+
+unsigned char* encrypted1;a
+
+encrypted1 = bit_encrypt("Hello world!");
 for(int i=0; i < 12;i++) {
-    printf("%x ", encrypted[i]);
+    printf("%x ", encrypted1[i]);
 }
+
+decrypted = bit_decrypt(encrypted1);
+printf("%s", decrypted);
 free(encrypted);
+free(encrypted1);
+free(decrypted);
 }
