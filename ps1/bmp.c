@@ -80,7 +80,10 @@ char* vigenere_decrypt(const char* key, const char* text){
 
 } 
 int* to_bits(int num){
-    int res[8];
+        int *res = (int *)malloc(8 * sizeof(int));
+    if (res == NULL) {
+        return NULL;
+    }
     for(int j = 7;j >= 0;j--){
         res[j] = ((num%2) == 1);
         num /= 2;
