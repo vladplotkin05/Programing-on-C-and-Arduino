@@ -23,4 +23,20 @@ printf("%s", decrypted);
 free(encrypted);
 free(encrypted1);
 free(decrypted);
+	unsigned char* help5;
+	help5 = bmp_encrypt("Computer","Hello world!");
+	for(int i=0; i < 12;i++) {
+    	printf("%x ", help5[i]);
+}
+printf("\n");
+	for(int i=0; i < 12;i++) {
+    		printf("%d ", help5[i]);
+		}
+	printf("\n");
+	char* help6;
+	help6 = bmp_decrypt("Computer", help5);
+	printf("%s\n", help6);
+        free(help6);
+	free(help5);
+    	return 0;
 }
