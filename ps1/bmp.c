@@ -9,35 +9,34 @@ char* reverse(const char* text){
     if( text == NULL){
         return NULL;
     }
-    char *result = (char*)calloc(strlen(text)/sizeof(char) + 1, sizeof(char));
+    char *result = (char*)calloc(strlen(text) + 1, sizeof(char));
         if (result == NULL) {
         return NULL; 
         }
-    for(int i = 0; i < strlen(text)/sizeof(char); i++){
-        result[(strlen(text)/sizeof(char)) - 1 - i] = toupper(text[i]);
+    for(int i = 0; i < strlen(text); i++){
+        result[strlen(text) - 1 - i] = toupper(text[i]);
     }
-    result[strlen(text)/sizeof(char) + 1] = '\0';
+    // result[strlen(text) + 1] = '\0';
     return result;
 }
 char* vigenere_encrypt(const char* key, const char* text){
-    char* new_key = (char*)malloc(strlen(text) / sizeof(char));
+    char* new_key = (char*)malloc(strlen(text) * sizeof(char));
     int a = 0;
-    for(int i = 0; i < strlen(text) / sizeof(char); i++){
+    for(int i = 0; i < strlen(text); i++){
         if(isalpha(text[i])){
-             if(a == strlen(key)/sizeof(char)){
-            a = 0;
-        }
-        new_key[i] = toupper(key[a++]);
+            new_key[i] = toupper(key[a % strlen(key)]);
+            a++;
+        }else{
+            new_key[i] = text[i];
         }
        
     }
     
-    char* result = (char*)malloc(strlen(text) / sizeof(char));
+    char* result = (char*)malloc(strlen(text) * sizeof(char));
     
       for(int i = 0; i < strlen(text) / sizeof(char); i++){
         if(isalpha(text[i])){
-            result[i] = new_key[i] - 65 + toupper(text[i]);
-            
+            result[i] = ((new_key[i] - 'A') + toupper(text[i]) - 'A') % 26 + 'A';            
             if(result[i] > 90){
                 result[i] = new_key[i] - 65 + toupper(text[i]) - 26;
             }
@@ -53,32 +52,34 @@ char* vigenere_encrypt(const char* key, const char* text){
 }
 
 char* vigenere_decrypt(const char* key, const char* text){
-        char* new_key = (char*)malloc(strlen(text) / sizeof(char));
+        char* new_key = (char*)malloc(strlen(text) + 1);
     int a = 0;
-    for(int i = 0; i < strlen(text) / sizeof(char); i++){
+    for(int i = 0; i < strlen(text); i++){
         if(isalpha(text[i])){
-             if(a == strlen(key)/sizeof(char)){
+             if(a == strlen(key)){
             a = 0;
         }
         new_key[i] = toupper(key[a++]);
         }
-       
+       new_key[i] = text[i];
     }
+    new_key[strlen(text)] = '\0';
+    char* result = (char*)malloc(strlen(text) + 1 );
     
-    char* result = (char*)malloc(strlen(text) / sizeof(char));
-    
-      for(int i = 0; i < strlen(text) / sizeof(char); i++){
+      for(int i = 0; i < strlen(text); i++){
         if(isalpha(text[i])){
             result[i] = toupper(text[i]) - (new_key[i] - 65);
             
             if(result[i] < 65){
                 result[i] = toupper(text[i]) - (new_key[i] - 65) + 26;
             }
-            printf("%d+65- %d\n",new_key[i],text[i]);
+            // printf("%d+65- %d\n",new_key[i],text[i]);
         }else{
             result[i]=text[i];
         }
       }
+ result[strlen(text)] = '\0';      
+
     free(new_key);    
     return result;
 
