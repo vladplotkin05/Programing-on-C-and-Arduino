@@ -83,7 +83,12 @@ char* vigenere_decrypt(const char* key, const char* text){
 
     }
         char* new_key = (char*)malloc(strlen(text) + 1);
+            if(new_key == NULL){    
+        free(new_key);
+        return NULL;
+            }
     int a = 0;
+
     for(int i = 0; i < strlen(text); i++){
         if(isalpha(text[i])){
              if(a == strlen(key)){
@@ -131,22 +136,27 @@ char* vigenere_decrypt(const char* key, const char* text){
 //     return res;
 // }
 unsigned char* bit_encrypt(const char* text){
-    // int *a;
-    // int tmp;
-    // char* result = (char*)malloc(strlen(text) / sizeof(unsigned char));
-    // for(int i = 0; i < strlen(text)/sizeof(char); i++){
-    //     a = to_bits(text[i]);
-    //     tmp=a[0];
-    //     a[0]=a[1];
-    //     a[1]=tmp;
-    //     tmp=a[2];
-    //     a[2]=a[3];
-    //     a[3]=tmp;
-    //     for(int j=4;j<8;++j){
-    //         a[j]=a[j-4]^a[j];
-    //     }
-    //     result[i]=to_int(a);
-    // }
+//    if(text == NULL){
+//         return NULL;
+//     }
+//     int *a;
+//     int tmp;
+//     unsigned char* result = (unsigned char*)malloc(strlen(text)+1);
+
+//     for(int i = 0; i < strlen(text)/sizeof(char); i++){
+//         a = to_bits(text[i]);
+//         tmp=a[0];
+//         a[0]=a[1];
+//         a[1]=tmp;
+//         tmp=a[2];
+//         a[2]=a[3];
+//         a[3]=tmp;
+//         for(int j=4;j<8;++j){
+//             a[j]=a[j-4]^a[j];
+//         }
+//         result[i]=to_int(a);
+//     }
+    // return result;
     return NULL;
 }
 
