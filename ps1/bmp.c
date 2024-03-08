@@ -88,32 +88,42 @@ char* vigenere_decrypt(const char* key, const char* text){
         return NULL;
             }
 
-  
-  
-    for (int i = 0; i < strlen(text); i++) {
-        for(int j = 0; j < strlen(text); j++ ){
-        if (j ==strlen(key)) {
-            j = 0;
-        }
+    //  int a = 0;
+
+    // for(int i = 0; i < strlen(text); i++){
+    //     if(isalpha(text[i])){
+    //          if(a == strlen(key)){
+    //         a = 0;
+    //     }
+    //     new_key[i] = toupper(key[a++]);
+    //     }
+    //    new_key[i] = text[i];
+    // }
+    for (int i = 0, j = 0; i < strlen(text); i++) {
         if (isalpha(text[i])) {
             new_key[i] = toupper(key[j]);
-        } else {
-            new_key[i] = text[i]; 
-            j--; 
-        }  
-    }}
+            j = (j + 1) % strlen(key);
+                    } else {
+            new_key[i] = text[i];
+        }
+    }
     new_key[strlen(text)] = '\0';
     char* result = (char*)malloc(strlen(text) + 1 );
            if(result == NULL){
         free(new_key);
         return NULL;}
+
       for(int i = 0; i < strlen(text); i++){
         if(isalpha(text[i])){
-            result[i] = toupper(text[i]) - (new_key[i] - 65);
-            
-            if(result[i] < 65){
-                result[i] = toupper(text[i]) - (new_key[i] - 65) + 26;
+            // result[i] = toupper(text[i]) - (new_key[i] - 65);
+            char rr = text[i] - (new_key[i] - 65);
+            if(rr < 65){
+            // if(result[i] < 65){
+                // result[i] = toupper(text[i]) - (new_key[i] - 65) + 26;
+            rr += 26;
             }
+            result[i] = rr;
+            
         }else{
             result[i]=text[i];
         }
