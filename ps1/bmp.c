@@ -87,17 +87,21 @@ char* vigenere_decrypt(const char* key, const char* text){
         // free(new_key);
         return NULL;
             }
-    int a = 0;
 
-    for(int i = 0; i < strlen(text); i++){
-        if(isalpha(text[i])){
-             if(a == strlen(key)){
-            a = 0;
+  
+  
+    for (int i = 0; i < strlen(text); i++) {
+        for(int j = 0; j < strlen(text); j++ ){
+        if (j ==strlen(key)) {
+            j = 0;
         }
-        new_key[i] = toupper(key[a++]);
-        }
-       new_key[i] = text[i];
-    }
+        if (isalpha(text[i])) {
+            new_key[i] = toupper(key[j]);
+        } else {
+            new_key[i] = text[i]; 
+            j--; 
+        }  
+    }}
     new_key[strlen(text)] = '\0';
     char* result = (char*)malloc(strlen(text) + 1 );
            if(result == NULL){
