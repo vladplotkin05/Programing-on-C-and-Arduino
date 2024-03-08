@@ -126,7 +126,7 @@ int* to_bits(int num){
         return NULL;
     }
     for(int j = 7;j >= 0;j--){
-        res[j] = ((num%2) == 1);
+        res[j] = num%2;
         num /= 2;
     }
     return res;
@@ -147,7 +147,7 @@ unsigned char* bit_encrypt(const char* text){
     unsigned char* result = (unsigned char*)malloc(strlen(text)+1);
   if(result == NULL){
         return NULL;}
-    for(int i = 0; i < strlen(text)/sizeof(char); i++){
+    for(int i = 0; i < strlen(text); i++){
         a = to_bits(text[i]);
         tmp=a[0];
         a[0]=a[1];
@@ -159,8 +159,11 @@ unsigned char* bit_encrypt(const char* text){
             a[j]=a[j-4]^a[j];
         }
         result[i]=to_int(a);
-    }
     free(a);
+    }
+
+    // free(a);
+    result[strlen(text)] = '\0';
     return result;
 }
 
@@ -190,8 +193,10 @@ char* bit_decrypt(const unsigned char* text){
         a[2]=a[3];
         a[3]=tmp;
         result[i]=to_int(a);
-    }
     free(a);
+    }
+    // free(a);
+    result[lengs] = '\0';
     return result;
 }
 
