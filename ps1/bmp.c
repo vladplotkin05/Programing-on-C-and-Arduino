@@ -27,8 +27,8 @@ char* vigenere_encrypt(const char* key, const char* text){
         return NULL;
     }
 
-    for(int i = 0; strlen(key); i++){
-        if(isalpha(key[i]) != true){
+    for(int i = 0; i < strlen(key); i++){
+        if(!isalpha(key[i])){
             return NULL;
         }
 
@@ -49,7 +49,7 @@ char* vigenere_encrypt(const char* key, const char* text){
        
     }
     new_key[strlen(text)] = '\0';
-    char* result = (char*)malloc(strlen(text) * sizeof(char));
+    char* result = (char*)malloc((strlen(text) + 1)* sizeof(char));
         if(result == NULL){
         free(new_key);
         return NULL;
@@ -76,15 +76,15 @@ char* vigenere_decrypt(const char* key, const char* text){
     if(text == NULL){
         return NULL;
     }
-        for(int i = 0; strlen(key); i++){
-        if(isalpha(key[i]) != true){
+        for(int i = 0; i < strlen(key); i++){
+        if(!isalpha(key[i])){
             return NULL;
         }
 
     }
         char* new_key = (char*)malloc(strlen(text) + 1);
             if(new_key == NULL){    
-        free(new_key);
+        // free(new_key);
         return NULL;
             }
     int a = 0;
@@ -212,6 +212,9 @@ unsigned char* bmp_encrypt(const char* key, const char* text) {
 
     unsigned char* encrypted_text = bit_encrypt(vigenere_encrypted_text);
     free(vigenere_encrypted_text);
+        if (encrypted_text == NULL) {
+        return NULL;
+    }
     return encrypted_text;
 }
 
@@ -230,6 +233,9 @@ char* bmp_decrypt(const char* key, const unsigned char* text) {
 
     char* reversed_text = reverse(vigenere_decrypted_text);
     free(vigenere_decrypted_text);
+    if (reversed_text == NULL) {
+        return NULL;
+    }
     return reversed_text;
 }
 
