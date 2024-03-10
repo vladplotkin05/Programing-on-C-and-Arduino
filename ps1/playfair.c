@@ -44,10 +44,16 @@ char* playfair_encrypt(const char* key, const char* text){
         }
         if(i < strlen(text) - 1 && toupper(text[i]) == toupper(text[i + 1]) && isalpha(text[i]) && text[i] != 'X' && text[i] != 'x' && res == 0){
             result[a++] = toupper(text[i]);
-            result[a++] = 'X';
+            // result[a++] = 'X';
+    if(strlen(result) % 2 != 0){
+        result[a++] = 'X';
+        result[a] = '\0';
+    }
+
             result[a++] = toupper(text[i + 1]);
             i++;
             final = 1;
+
         }
         if(isalpha(text[i]) && final == 0){
             if(res == 0){
@@ -123,13 +129,15 @@ char* playfair_encrypt(const char* key, const char* text){
     for(int j = 0; j < 5; j++){
         for(int i = 0; i < 5; i++){
            result1[j][i] = matrix[help++];
+           printf("%c ",result1[j][i]);
         }
+        printf("\n");
     }
-
-    int x1 = 0;
-    int x2 = 0;
-    int y1 = 0;
-    int y2 = 0;
+    printf("%s\n",result);
+    int x1 = -1;
+    int x2 = -1;
+    int y1 = -1;
+    int y2 = -1;
     for(int i = 0; i < strlen(result); i+=2){
         for(int c = 0; c < 5; c++){
             for(int j = 0; j < 5; j++){
@@ -266,10 +274,10 @@ char* playfair_encrypt(const char* key, const char* text){
             c++;
         }
     }
-    int x1 = 0;
-    int x2 = 0;
-    int y1 = 0;
-    int y2 = 0;
+    int x1 = -1;
+    int x2 = -1;
+    int y1 = -1;
+    int y2 = -1;
     for(int i = 0; i < count; i+=2){
         for(int c = 0; c < 5; c++){
             for(int j = 0; j < 5; j++){
@@ -315,12 +323,12 @@ char* playfair_encrypt(const char* key, const char* text){
     free(memory);
     return brain;
  }
-// int main(){
+int main(){
 
-// // even length of string
-// // IS JZ JQ XN TK JC
-// char *tt = playfair_decrypt("SeCReT","IS JZ JQ XN TK JC");
-// printf("%s", tt);
-// // HELXLOVORLDX
-//     return 0;
-// }
+// even length of string
+// IS JZ JQ XN TK JC
+char *tt = playfair_encrypt("quit", "xxsmanage");
+printf("%s", tt);
+// HELXLOVORLDX
+    return 0;
+}

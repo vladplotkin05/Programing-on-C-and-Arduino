@@ -11,7 +11,7 @@ char* decrypted;
 decrypted = vigenere_decrypt("CoMPuTeR", encrypted );
 printf("%s\n", decrypted);
 
-unsigned char* encrypted1;a
+unsigned char* encrypted1;
 
 encrypted1 = bit_encrypt("Hello world!");
 for(int i=0; i < 12;i++) {
@@ -32,7 +32,7 @@ free(decrypted);
 char *encrypted, *decrypted;
 
 // even length of string
-encrypted = playfair_encrypt("SeCReT", "Hello world");
+encrypted = playfair_encrypt("teasels", "ruggedness");
 printf("%s", encrypted);
 // "Hello world" --> "HELXLOVORLDX"
 // IS JZ JQ XN TK JC
