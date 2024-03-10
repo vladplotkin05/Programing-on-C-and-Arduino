@@ -83,7 +83,7 @@ char* playfair_encrypt(const char* key, const char* text){
     }
     int  b = 0;
     for(int i = 0; i < strlen(key); i++){
-        if(!isalpha(key[i])){
+        if(key[i] != ' ' && !isalpha(key[i])){
             free(memory);
              free(result);
             return NULL;
@@ -207,12 +207,14 @@ char* playfair_encrypt(const char* key, const char* text){
     }
     int  b = 0;
     for(int i = 0; i < strlen(key); i++){
-        if(!isalpha(key[i])){
+        if(key[i] != ' ' && !isalpha(key[i])){
             free(memory);
             return NULL;
         }                            
         memory[b++] = toupper(key[i]);
+
     }
+
     memory[b] = '\0';
     for(int j = 0; j < strlen(memory); j++){
         if(memory[j] == 'w' || memory[j] == 'W'){
@@ -324,12 +326,12 @@ char* playfair_encrypt(const char* key, const char* text){
     free(memory);
     return brain;
  }
-// int main(){
+int main(){
 
-// // even length of string
-// // IS JZ JQ XN TK JC
-// char *tt = playfair_encrypt("quit", "xxsmanage");
-// printf("%s", tt);
-// // HELXLOVORLDX
-//     return 0;
-// }
+char *enc;
+enc = playfair_encrypt("Ach poveda kdeze si mi tak dlho ako tazko za tebou cakam", "Zvierata stali na boku a lizali svojich skamenenych bratov");
+// playfair_decrypt("Ak by sme poveda oboch dobre nezlahodili mohol by sa napapreny vlk do nas oddat ale sprobujme im hodit po kusku slaniny s chlebom ", "CM UT EV FM EV CI GP SA LO OV MP ZM OS KP RD ZU ZM DL KA QT CF TU KP JD KA KY SA VE MS VU OC MZ BM XV UT ZK");
+printf("%s", enc);
+free(enc);
+    return 0;
+}
