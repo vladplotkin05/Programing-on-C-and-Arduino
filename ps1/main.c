@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "bmp.h"
 #include "playfair.h"
+#include <stdlib.h>
 int main(){
 char* reversed = reverse("Hello world!");
 printf("%s\n", reversed);
@@ -17,7 +18,7 @@ encrypted1 = bit_encrypt("Hello world!");
 for(int i=0; i < 12;i++) {
     printf("%x ", encrypted1[i]);
 }
-
+free(decrypted);
 decrypted = bit_decrypt(encrypted1);
 printf("%s", decrypted);
 free(encrypted);
@@ -29,18 +30,15 @@ free(decrypted);
     	printf("%x ", help5[i]);
 }
 
-char *encrypted, *decrypted;
+char *enc, *dec;
 
-// even length of string
-encrypted = playfair_encrypt("teasels", "ruggedness");
-printf("%s", encrypted);
-// "Hello world" --> "HELXLOVORLDX"
-// IS JZ JQ XN TK JC
-decrypted = playfair_decrypt("SeCReT", encrypted);
-printf("%s", decrypted);
+enc = playfair_encrypt("teasels", "ruggedness");
+printf("%s", enc);
+dec = playfair_decrypt("teasels", enc);
+printf("%s", dec);
 // HELXLOVORLDX
-free(encrypted);
-free(decrypted);
+free(enc);
+free(dec);
 
 printf("\n");
 	for(int i=0; i < 12;i++) {

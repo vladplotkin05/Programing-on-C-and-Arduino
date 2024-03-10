@@ -129,11 +129,11 @@ char* playfair_encrypt(const char* key, const char* text){
     for(int j = 0; j < 5; j++){
         for(int i = 0; i < 5; i++){
            result1[j][i] = matrix[help++];
-           printf("%c ",result1[j][i]);
+        //    printf("%c ",result1[j][i]);
         }
-        printf("\n");
+        // printf("\n");
     }
-    printf("%s\n",result);
+    // printf("%s\n",result);
     int x1 = -1;
     int x2 = -1;
     int y1 = -1;
@@ -318,17 +318,18 @@ char* playfair_encrypt(const char* key, const char* text){
         }
         brain[i] = result1[y1][x1];
         brain[i+1] = result1[y2][x2];
-    }
 
+    }
+    // free(brain);
     free(memory);
     return brain;
  }
-int main(){
+// int main(){
 
-// even length of string
-// IS JZ JQ XN TK JC
-char *tt = playfair_encrypt("quit", "xxsmanage");
-printf("%s", tt);
-// HELXLOVORLDX
-    return 0;
-}
+// // even length of string
+// // IS JZ JQ XN TK JC
+// char *tt = playfair_encrypt("quit", "xxsmanage");
+// printf("%s", tt);
+// // HELXLOVORLDX
+//     return 0;
+// }
