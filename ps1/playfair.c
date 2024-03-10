@@ -129,11 +129,8 @@ char* playfair_encrypt(const char* key, const char* text){
     for(int j = 0; j < 5; j++){
         for(int i = 0; i < 5; i++){
            result1[j][i] = matrix[help++];
-        //    printf("%c ",result1[j][i]);
         }
-        // printf("\n");
     }
-    // printf("%s\n",result);
     int x1 = -1;
     int x2 = -1;
     int y1 = -1;
@@ -201,6 +198,7 @@ char* playfair_encrypt(const char* key, const char* text){
             return NULL;
         }
     }
+
     char *memory = (char*)calloc(strlen(key) + 1, sizeof(char));   
     if (memory == NULL) {
             return NULL; 
@@ -212,10 +210,9 @@ char* playfair_encrypt(const char* key, const char* text){
             return NULL;
         }                            
         memory[b++] = toupper(key[i]);
-
     }
-
     memory[b] = '\0';
+
     for(int j = 0; j < strlen(memory); j++){
         if(memory[j] == 'w' || memory[j] == 'W'){
             memory[j] = 'V';
@@ -320,18 +317,16 @@ char* playfair_encrypt(const char* key, const char* text){
         }
         brain[i] = result1[y1][x1];
         brain[i+1] = result1[y2][x2];
-
     }
-    // free(brain);
     free(memory);
     return brain;
  }
-int main(){
+// int main(){
 
-char *enc;
-enc = playfair_encrypt("Ach poveda kdeze si mi tak dlho ako tazko za tebou cakam", "Zvierata stali na boku a lizali svojich skamenenych bratov");
-// playfair_decrypt("Ak by sme poveda oboch dobre nezlahodili mohol by sa napapreny vlk do nas oddat ale sprobujme im hodit po kusku slaniny s chlebom ", "CM UT EV FM EV CI GP SA LO OV MP ZM OS KP RD ZU ZM DL KA QT CF TU KP JD KA KY SA VE MS VU OC MZ BM XV UT ZK");
-printf("%s", enc);
-free(enc);
-    return 0;
-}
+// char *enc;
+// enc = playfair_encrypt("Ach poveda kdeze si mi tak dlho ako tazko za tebou cakam", "Zvierata stali na boku a lizali svojich skamenenych bratov");
+// // playfair_decrypt("Ak by sme poveda oboch dobre nezlahodili mohol by sa napapreny vlk do nas oddat ale sprobujme im hodit po kusku slaniny s chlebom ", "CM UT EV FM EV CI GP SA LO OV MP ZM OS KP RD ZU ZM DL KA QT CF TU KP JD KA KY SA VE MS VU OC MZ BM XV UT ZK");
+// printf("%s", enc);
+// free(enc);
+//     return 0;
+// }
