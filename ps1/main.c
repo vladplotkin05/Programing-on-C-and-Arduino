@@ -30,11 +30,11 @@ free(decrypted);
     	printf("%x ", help5[i]);
 }
 
-char  *enc, *dec;
+char *enc, *dec;
 
-enc = playfair_encrypt("SeCReT", "Hello world");
+enc = playfair_encrypt("teasels", "ruggedness");
 printf("%s", enc);
-dec = playfair_decrypt("SeCReT", encrypted);
+dec = playfair_decrypt("teasels", enc);
 printf("%s", dec);
 // HELXLOVORLDX
 free(enc);
