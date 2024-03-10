@@ -321,12 +321,3 @@ char* playfair_encrypt(const char* key, const char* text){
     free(memory);
     return brain;
  }
-// int main(){
-
-// char *enc;
-// enc = playfair_encrypt("Ach poveda kdeze si mi tak dlho ako tazko za tebou cakam", "Zvierata stali na boku a lizali svojich skamenenych bratov");
-// // playfair_decrypt("Ak by sme poveda oboch dobre nezlahodili mohol by sa napapreny vlk do nas oddat ale sprobujme im hodit po kusku slaniny s chlebom ", "CM UT EV FM EV CI GP SA LO OV MP ZM OS KP RD ZU ZM DL KA QT CF TU KP JD KA KY SA VE MS VU OC MZ BM XV UT ZK");
-// printf("%s", enc);
-// free(enc);
-//     return 0;
-// }
