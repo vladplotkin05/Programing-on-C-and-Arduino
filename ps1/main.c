@@ -28,6 +28,20 @@ free(decrypted);
 	for(int i=0; i < 12;i++) {
     	printf("%x ", help5[i]);
 }
+
+char *encrypted, *decrypted;
+
+// even length of string
+encrypted = playfair_encrypt("SeCReT", "Hello world");
+printf("%s", encrypted);
+// "Hello world" --> "HELXLOVORLDX"
+// IS JZ JQ XN TK JC
+decrypted = playfair_decrypt("SeCReT", encrypted);
+printf("%s", decrypted);
+// HELXLOVORLDX
+free(encrypted);
+free(decrypted);
+
 printf("\n");
 	for(int i=0; i < 12;i++) {
     		printf("%d ", help5[i]);
@@ -39,4 +53,5 @@ printf("\n");
         free(help6);
 	free(help5);
     	return 0;
+
 }

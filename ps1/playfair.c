@@ -118,7 +118,6 @@ char* playfair_encrypt(const char* key, const char* text){
                 k++;
         }
     }
-    // printf("%s\n", matrix);
     int help = 0;
     char result1[5][5];
     for(int j = 0; j < 5; j++){
@@ -126,11 +125,6 @@ char* playfair_encrypt(const char* key, const char* text){
            result1[j][i] = matrix[help++];
         }
     }
-    // for(int j = 0; j < 5; j++){
-    //     for(int i = 0; i < 5; i++){
-    //         printf("%c ", result1[j][i]);
-    //     }
-    // }            
 
     int x1 = 0;
     int x2 = 0;
@@ -159,7 +153,6 @@ char* playfair_encrypt(const char* key, const char* text){
                 y2 = 0;
             }
         }
-
         else if(y1 == y2){
             x1++;
             x2++;
@@ -177,7 +170,6 @@ char* playfair_encrypt(const char* key, const char* text){
         }
         result[i] = result1[y1][x1];
         result[i+1] = result1[y2][x2];
-        
     }
     char *sss = insert_spaces(result);
     if(sss == NULL){
@@ -185,13 +177,150 @@ char* playfair_encrypt(const char* key, const char* text){
     free(memory);
     return NULL;
     }
-    // printf("%s\n", sss);
     free(result);
     free(memory);
     return sss;
 }
+ char* playfair_decrypt(const char* key, const char* text){
+    if(key == NULL){
+        return NULL;
+    }
+    if(text == NULL){
+        return NULL;
+    }
+    for(int i = 0; i < strlen(text); i++){
+        if(text[i] == 'W' || text[i] == 'w'){
+            return NULL;
+        }
+    }
+    char *memory = (char*)calloc(strlen(key) + 1, sizeof(char));   
+    if (memory == NULL) {
+            return NULL; 
+    }
+    int  b = 0;
+    for(int i = 0; i < strlen(key); i++){
+        if(!isalpha(key[i])){
+            free(memory);
+            return NULL;
+        }                            
+        memory[b++] = toupper(key[i]);
+    }
+    memory[b] = '\0';
+    for(int j = 0; j < strlen(memory); j++){
+        if(memory[j] == 'w' || memory[j] == 'W'){
+            memory[j] = 'V';
+        }
+    }
+    char matrix[25];
+    int index = 0;
+    int k = 0;
+    for(int j = 0; j < 25; j++){
+            if(index < strlen(memory)){
+                char ch = toupper(memory[index]);
+                if(ch != ' ' && strchr(matrix, ch) == NULL){
+                    matrix[j] = ch;
+                    matrix[j + 1] = '\0';
+                    index++;
+                }
+                else{
+                    index++;
+                    j--;
+                }
+            }
+        else{
+                char ch = ALPHA[k];
+                if(ch != ' ' && strchr(matrix, ch) == NULL){
+                    matrix[j] = ch;
+                    matrix[j + 1] = '\0';
+                }
+                else{
+                    j--;
+                }
+                k++;
+        }
+    }
+    int help = 0;
+    char result1[5][5];
+    for(int j = 0; j < 5; j++){
+        for(int i = 0; i < 5; i++){
+           result1[j][i] = matrix[help++];
+        }
+    }
+
+    //for text
+    int count=0;
+    for(int i = 0; i < strlen(text); i++){
+        if(isalpha(text[i])){
+            count++;
+        }
+    }
+    char *brain = (char*)calloc(count + 1, sizeof(char));
+    if (brain == NULL) {
+        free(memory);
+        return NULL; 
+    }
+    int c=0;
+    for(int i = 0; i < strlen(text); i++){
+        if(isalpha(text[i])){
+            brain[c]=text[i];
+            c++;
+        }
+    }
+    int x1 = 0;
+    int x2 = 0;
+    int y1 = 0;
+    int y2 = 0;
+    for(int i = 0; i < count; i+=2){
+        for(int c = 0; c < 5; c++){
+            for(int j = 0; j < 5; j++){
+                if(brain[i] == result1[c][j]){
+                    x1 = j;
+                    y1 = c;
+                }
+               if(brain[i+1] == result1[c][j]){
+                    x2 = j;
+                    y2 = c;
+                }
+            }
+        }
+        if(x1 == x2){
+            y1--;
+            y2--;
+            if(y1 < 0){
+                y1 = 4;
+            } 
+            if(y2 < 0){
+                y2 = 4;
+            }
+        }
+        else if(y1 == y2){
+            x1--;
+            x2--;
+            if(x1 < 0){
+                x1 = 4;
+            } 
+            if(x2 < 0){
+                x2 = 4;
+            }
+        }
+        else{
+            int x = x1;
+            x1 = x2;
+            x2 = x;
+        }
+        brain[i] = result1[y1][x1];
+        brain[i+1] = result1[y2][x2];
+    }
+
+    free(memory);
+    return brain;
+ }
 // int main(){
-// playfair_encrypt("Secret", "Hello world");
-// // // free(encrypted);
+
+// // even length of string
+// // IS JZ JQ XN TK JC
+// char *tt = playfair_decrypt("SeCReT","IS JZ JQ XN TK JC");
+// printf("%s", tt);
+// // HELXLOVORLDX
 //     return 0;
 // }
