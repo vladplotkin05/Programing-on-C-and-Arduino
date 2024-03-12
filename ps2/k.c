@@ -30,7 +30,7 @@ bool update(struct game *game, int dy, int dx){}
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE - 2 ; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i]][j] == game->board[i][j+1] || game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2]){
+                if(game->board[i][j] == game->board[i][j+1] || game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2]){
                     game->board[i][j+2]=='B';
                 return false;
                 }
@@ -42,7 +42,7 @@ bool update(struct game *game, int dy, int dx){}
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i]][j] == game->board[i][j+1] || game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2]){
+                if(game->board[i][j] == game->board[i][j+1] || game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2]){
                     game->board[i][j-1]=='B';
                 return false;
                 }
@@ -55,7 +55,7 @@ bool update(struct game *game, int dy, int dx){}
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i]][j] == game->board[i+1][j] || game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]){
+                if(game->board[i][j] == game->board[i+1][j] || game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]){
                     game->board[i][j]=='B';
                 return false;
                 }
@@ -68,7 +68,7 @@ bool update(struct game *game, int dy, int dx){}
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i]][j] == game->board[i+1][j] || game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]){
+                if(game->board[i][j] == game->board[i+1][j] || game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]){
                     game->board[i][j+3]=='B';
                 return false;
                 }
@@ -115,5 +115,16 @@ bool is_game_won(const struct game game){
     return false;
 }
 // int main(){
+//     struct game game = {
+//     .board = {
+//         {'A', ' ', ' ', ' '},
+//         {'B', ' ', ' ', 'B'},
+//         {'C', 'C', 'C', ' '},
+//         {'D', 'D', 'D', 'D'}
+//     },
+//     .score = 0
+// };
 
+// bool result = update(&game, 0, 1);
+//     return 0;
 // }
