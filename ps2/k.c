@@ -1,6 +1,7 @@
 #include <stdlib.h>
 #include<math.h>
 #include<stdbool.h>
+
 #include "k.h"
 
 #define SIZE 4
@@ -106,7 +107,7 @@ bool is_move_possible(const struct game game){
 
 bool is_game_won(const struct game game){
     for(int i = 0; i < SIZE; i++){
-        for(int j = 0; j < SIZE j++){
+        for(int j = 0; j < SIZE; j++){
             if(game.board[i][j]==75){
                 return true;
             }
@@ -125,6 +126,3 @@ bool is_game_won(const struct game game){
 //     .score = 0
 // };
 
-// bool result = update(&game, 0, 1);
-//     return 0;
-// }
