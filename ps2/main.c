@@ -1,4 +1,8 @@
 #include<stdio.h>
+#include <stdlib.h>
+#include<math.h>
+#include<stdbool.h>
+#include "k.h"
 int main(){
     struct game game = {
     .board = {
