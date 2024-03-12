@@ -19,11 +19,12 @@ for(int i=0; i < 12;i++) {
     printf("%x ", encrypted1[i]);
 }
 free(decrypted);
-decrypted = bit_decrypt(encrypted1);
+
+char *bit_decrypted = bit_decrypt(encrypted1);
 printf("%s", decrypted);
 free(encrypted);
 free(encrypted1);
-free(decrypted);
+free(bit_decrypted);
 	unsigned char* help5;
 	help5 = bmp_encrypt("Computer","Hello world!");
 	for(int i=0; i < 12;i++) {
