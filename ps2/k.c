@@ -20,7 +20,8 @@ void add_random_tile(struct game *game){
     }else{
         game->board[row][col] = 'B';
     }
-bool update(struct game *game, int dy, int dx){}
+}    
+bool update(struct game *game, int dy, int dx){
     if(dy == 0 && dx == 0){
         return 0;
     }
@@ -32,7 +33,7 @@ bool update(struct game *game, int dy, int dx){}
         for(int j = SIZE - 2 ; j >= 0; j--){
             if(game->board[i][j] != ' '){
                 if(game->board[i][j] == game->board[i][j+1] || game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2]){
-                    game->board[i][j+2]=='B';
+                    game->board[i][j+2] ='B';
                 return false;
                 }
             }
@@ -44,7 +45,7 @@ bool update(struct game *game, int dy, int dx){}
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
                 if(game->board[i][j] == game->board[i][j+1] || game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2]){
-                    game->board[i][j-1]=='B';
+                    game->board[i][j-1] ='B';
                 return false;
                 }
 
@@ -57,7 +58,7 @@ bool update(struct game *game, int dy, int dx){}
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
                 if(game->board[i][j] == game->board[i+1][j] || game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]){
-                    game->board[i][j]=='B';
+                    game->board[i][j] ='B';
                 return false;
                 }
 
@@ -70,7 +71,7 @@ bool update(struct game *game, int dy, int dx){}
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
                 if(game->board[i][j] == game->board[i+1][j] || game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]){
-                    game->board[i][j+3]=='B';
+                    game->board[i][j+3] ='B';
                 return false;
                 }
 
@@ -78,6 +79,7 @@ bool update(struct game *game, int dy, int dx){}
        }
 
     }
+    return true;
 }
 bool is_move_possible(const struct game game){
     for(int i = 0; i < SIZE; i++){
@@ -123,6 +125,11 @@ bool is_game_won(const struct game game){
 //         {'C', 'C', 'C', ' '},
 //         {'D', 'D', 'D', 'D'}
 //     },
-//     .score = 0
-// };
+//     // .score = 0
+//     };
+//     bool result = update(&game, 0, 1);
+
+//     return 0;
+// }
+
 
