@@ -2,8 +2,6 @@
 #include<math.h>
 #include<stdbool.h>
 
-#include "k.h"
-
 #define SIZE 4
 
 void add_random_tile(struct game *game){
@@ -28,58 +26,74 @@ bool update(struct game *game, int dy, int dx){
     if(dy != 0 && dx != 0){
         return 0;
     }
+    // char new_board[0][0];
+    bool moved = false;
     //right walk
+    if(dx == 1){
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE - 2 ; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i][j+1] || game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2]){
-                    game->board[i][j+2] ='B';
-                return false;
+                if(game->board[i][j] == game->board[i][j+1] /*|| game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2])*/){
+                    game->board[i][j+1]++;
+                    game->board[i][j] = ' ';
+                // return true;
+                moved = true;
                 }
             }
+
             
         }
     }
+    }
     //left walk
-    for(int i = 0; i < SIZE; i++){
+    if(dx == -1){
+        for(int i = 0; i < SIZE; i++){
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i][j+1] || game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2]){
-                    game->board[i][j-1] ='B';
-                return false;
+                if(game->board[i][j] == game->board[i][j+1]){
+                    game->board[i][j-1]++;
+                    game->board[i][j] = ' ';
+                // return true;
+                moved = true;
                 }
 
             }
        }
 
-    }
+    }}
     //up walk
+    if(dy == -1){
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i+1][j] || game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]){
-                    game->board[i][j] ='B';
-                return false;
+                if(game->board[i][j] == game->board[i-1][j]){
+                    game->board[i-1][j]++;
+                    game->board[i][j] = ' ';
+                // return true;
+                moved = true;
                 }
 
             }
        }
 
-    }
+    }}
     //down
+    if(dy == 1){
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i+1][j] || game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]){
-                    game->board[i][j+3] ='B';
-                return false;
+                if(game->board[i][j] == game->board[i+1][j] /*|| game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]*/){
+                    game->board[i+1][j]++;
+                    game->board[i][j] = ' ';
+                // return true;
+                moved = true;
                 }
 
             }
        }
 
-    }
-    return true;
+    }}
+    return moved;
 }
 bool is_move_possible(const struct game game){
     for(int i = 0; i < SIZE; i++){
@@ -131,5 +145,25 @@ bool is_game_won(const struct game game){
 
 //     return 0;
 // }
-
+// int main(){
+//     initscr();
+//     struct game game = {
+//     .board = {
+//         {'A', ' ', ' ', ' '},
+//         {'B', ' ', ' ', 'B'},
+//         {'C', 'C', 'C', ' '},
+//         {'D', 'D', 'D', 'D'}
+//     },
+//     .score = 0
+//     };
+//     render(game);
+//     add_random_tile( &game);
+//     is_move_possible(game);
+//     is_game_won(game);
+//     update(&game, 1, 1);
+//     // render(game);
+//     getchar();
+//     endwin();
+//     return 0;
+// }
 
