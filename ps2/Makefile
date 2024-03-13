@@ -6,7 +6,7 @@ SOURCES= main.c k.c hof.c ui.c
 
 all: $(OUTPUT)
 
-$(OUTPUT): main.o bmp.o playfair.o
+$(OUTPUT): main.o k.o hof.o ui.o
 	cppcheck --enable=performance,unusedFunction --error-exitcode=1 $(SOURCES)
 	$(CC) $(CFLAGS) $^ $(LDLIBS) -o $@	
 
