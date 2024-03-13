@@ -17,6 +17,6 @@ int main(){
     is_move_possible(game);
     is_game_won(game);
     update( *game, dy, dx);
-
+    render(game);
     return 0;
 }

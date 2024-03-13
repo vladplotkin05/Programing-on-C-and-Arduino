@@ -127,7 +127,7 @@ bool is_game_won(const struct game game){
 //     },
 //     // .score = 0
 //     };
-//     bool result = update(&game, 0, 1);
+//     update(&game, 0, 1);
 
 //     return 0;
 // }
