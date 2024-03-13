@@ -2,6 +2,7 @@
 #include<math.h>
 #include<stdbool.h>
 
+#include"k.h"
 #define SIZE 4
 
 void add_random_tile(struct game *game){
@@ -131,39 +132,5 @@ bool is_game_won(const struct game game){
     }
     return false;
 }
-// int main(){
-//     struct game game = {
-//     .board = {
-//         {'A', ' ', ' ', ' '},
-//         {'B', ' ', ' ', 'B'},
-//         {'C', 'C', 'C', ' '},
-//         {'D', 'D', 'D', 'D'}
-//     },
-//     // .score = 0
-//     };
-//     update(&game, 0, 1);
 
-//     return 0;
-// }
-// int main(){
-//     initscr();
-//     struct game game = {
-//     .board = {
-//         {'A', ' ', ' ', ' '},
-//         {'B', ' ', ' ', 'B'},
-//         {'C', 'C', 'C', ' '},
-//         {'D', 'D', 'D', 'D'}
-//     },
-//     .score = 0
-//     };
-//     render(game);
-//     add_random_tile( &game);
-//     is_move_possible(game);
-//     is_game_won(game);
-//     update(&game, 1, 1);
-//     // render(game);
-//     getchar();
-//     endwin();
-//     return 0;
-// }
 

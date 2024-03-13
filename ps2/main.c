@@ -16,7 +16,7 @@ int main(){
     add_random_tile( *game);
     is_move_possible(game);
     is_game_won(game);
-    update(&game, 0, -1);
+    update(&game, dy, dx);
     render(game);
     return 0;
 }
