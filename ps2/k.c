@@ -27,22 +27,29 @@ bool update(struct game *game, int dy, int dx){
     if(dy != 0 && dx != 0){
         return 0;
     }
-    // char new_board[0][0];
     bool moved = false;
     //right walk
     if(dx == 1){
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE - 2 ; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i][j+1] /*|| game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2])*/){
+                if(game->board[i][j] == game->board[i][j+1]){
                     game->board[i][j+1]++;
                     game->board[i][j] = ' ';
                 // return true;
                 moved = true;
                 }
+                else(game->board[i][j] == game->board[i][j+2]++){
+                game->board[i][j] = game->board[i][j+1];
+                return true;
+                }
+            }
+            else if(game->board[i][j] == ' '){
+                game->board[i][j] = game->board[i][j+2]; 
+
+            return true;
             }
 
-            
         }
     }
     }
@@ -57,8 +64,18 @@ bool update(struct game *game, int dy, int dx){
                 // return true;
                 moved = true;
                 }
+                else(game->board[i][j] == game->board[i][j-1]++){
+                game->board[i][j] = game->board[i][j];
+                return true;
+                }
 
             }
+            else if(game->board[i][j] == ' '){
+                game->board[i][j] = game->board[i][j-1]; 
+
+            return true;
+            }
+
        }
 
     }}
@@ -73,8 +90,19 @@ bool update(struct game *game, int dy, int dx){
                 // return true;
                 moved = true;
                 }
+                else if(game->board[i][j] == ' '){
+                game->board[i][j] = game->board[i-1][j]; 
+
+                return true;
+                }
 
             }
+            else(game->board[i][j] == game->board[i-1][j]++){
+                game->board[i][j] = game->board[i][j];
+                return true;
+            } 
+            
+                       
        }
 
     }}
@@ -83,14 +111,23 @@ bool update(struct game *game, int dy, int dx){
     for(int i = 0; i < SIZE; i++){
         for(int j = SIZE -2; j >= 0; j--){
             if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i+1][j] /*|| game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]*/){
+                if(game->board[i][j] == game->board[i+1][j]){
                     game->board[i+1][j]++;
                     game->board[i][j] = ' ';
                 // return true;
                 moved = true;
                 }
-
+                else(game->board[i][j] == game->board[i+2][j]++){
+                game->board[i][j] = game->board[i+1][j];
+                return true;
+                } 
             }
+            else if(game->board[i][j] == ' '){
+                game->board[i][j] = game->board[i+1][j]; 
+
+            return true;
+            }
+            
        }
 
     }}
