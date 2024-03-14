@@ -97,8 +97,8 @@ bool update(struct game *game, int dy, int dx){
                 }
 
             }
-            else(game->board[i][j] == game->board[i-1][j]++){
-                game->board[i][j] = game->board[i][j];
+            else(game->board[i][j] == game->board[0][j]++){
+                game->board[i][j] = game->board[1][j];
                 return true;
             } 
             
@@ -117,13 +117,13 @@ bool update(struct game *game, int dy, int dx){
                 // return true;
                 moved = true;
                 }
-                else(game->board[i][j] == game->board[i+2][j]++){
-                game->board[i][j] = game->board[i+1][j];
+                else(game->board[i][j] == game->board[i+3][j]++){
+                game->board[i][j] = game->board[i+2][j];
                 return true;
                 } 
             }
             else if(game->board[i][j] == ' '){
-                game->board[i][j] = game->board[i+1][j]; 
+                game->board[i][j] = game->board[2][j]; 
 
             return true;
             }
