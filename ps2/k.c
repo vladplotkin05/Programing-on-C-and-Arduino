@@ -4,7 +4,7 @@
 
 #include"k.h"
 #define SIZE 4
-
+#define prb 32
 void add_random_tile(struct game *game){
     int row, col;
     // find random, but empty tile
@@ -20,195 +20,142 @@ void add_random_tile(struct game *game){
         game->board[row][col] = 'B';
     }
 }    
-/*bool update(struct game *game, int dy, int dx){
-    if(dy == 0 && dx == 0){
-        return 0;
+int krat(int n) {
+    int result = 1;
+    for (int i = 0; i < n; i++) {
+        result *= 2;
     }
-    if(dy != 0 && dx != 0){
-        return 0;
-    }
-    bool moved = false;
-    //right walk
-    if(dx == 1){
-    for(int i = 0; i < SIZE; i++){
-        for(int j = SIZE - 2 ; j >= 0; j--){
-            if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i][j+1]){
-                    game->board[i][j+1]++;
-                    game->board[i][j] = ' ';
-                // return true;
-                moved = true;
-                }
-                else(game->board[i][j] == game->board[i][j+2]++){
-                game->board[i][j] = game->board[i][j+1];
-                return true;
-                }
-            }
-            else if(game->board[i][j] == ' '){
-                game->board[i][j] = game->board[i][j+2]; 
-
-            return true;
-            }
-
-        }
-    }
-    }
-    //left walk
-    if(dx == -1){
-        for(int i = 0; i < SIZE; i++){
-        for(int j = SIZE -2; j >= 0; j--){
-            if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i][j+1]){
-                    game->board[i][j-1]++;
-                    game->board[i][j] = ' ';
-                // return true;
-                moved = true;
-                }
-                else(game->board[i][j] == game->board[i][j-1]++){
-                game->board[i][j] = game->board[i][j];
-                return true;
-                }
-
-            }
-            else if(game->board[i][j] == ' '){
-                game->board[i][j] = game->board[i][j-1]; 
-
-            return true;
-            }
-
-       }
-
-    }}
-    //up walk
-    if(dy == -1){
-    for(int i = 0; i < SIZE; i++){
-        for(int j = SIZE -2; j >= 0; j--){
-            if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i-1][j]){
-                    game->board[i-1][j]++;
-                    game->board[i][j] = ' ';
-                // return true;
-                moved = true;
-                }
-                else if(game->board[i][j] == ' '){
-                game->board[i][j] = game->board[i-1][j]; 
-
-                return true;
-                }
-
-            }
-            else(game->board[i][j] == game->board[0][j]++){
-                game->board[i][j] = game->board[1][j];
-                return true;
-            } 
-            
-                       
-       }
-
-    }}
-    //down
-    if(dy == 1){
-    for(int i = 0; i < SIZE; i++){
-        for(int j = SIZE -2; j >= 0; j--){
-            if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i+1][j]){
-                    game->board[i+1][j]++;
-                    game->board[i][j] = ' ';
-                // return true;
-                moved = true;
-                }
-                else(game->board[i][j] == game->board[i+3][j]++){
-                game->board[i][j] = game->board[i+2][j];
-                return true;
-                } 
-            }
-            else if(game->board[i][j] == ' '){
-                game->board[i][j] = game->board[2][j]; 
-
-            return true;
-            }
-            
-       }
-
-    }}
-    return moved;
-}*/
-bool update(struct game *game, int dy, int dx){
-    if(dy == 0 && dx == 0){
-        return 0;
-    }
-    if(dy != 0 && dx != 0){
-        return 0;
-    }
-    // char new_board[0][0];
-    bool moved = false;
-    //right walk
-    if(dx == 1){
-    for(int i = 0; i < SIZE; i++){
-        for(int j = SIZE - 2 ; j >= 0; j--){
-            if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i][j+1] /*|| game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2])*/){
-                    game->board[i][j+1]++;
-                    game->board[i][j] = ' ';
-                // return true;
-                moved = true;
-                }
-            }
-
-            
-        }
-    }
-    }
-    //left walk
-    if(dx == -1){
-        for(int i = 0; i < SIZE; i++){
-        for(int j = SIZE -2; j >= 0; j--){
-            if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i][j+1]){
-                    game->board[i][j-1]++;
-                    game->board[i][j] = ' ';
-                // return true;
-                moved = true;
-                }
-
-            }
-       }
-
-    }}
-    //up walk
-    if(dy == -1){
-    for(int i = 0; i < SIZE; i++){
-        for(int j = SIZE -2; j >= 0; j--){
-            if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i-1][j]){
-                    game->board[i-1][j]++;
-                    game->board[i][j] = ' ';
-                // return true;
-                moved = true;
-                }
-
-            }
-       }
-
-    }}
-    //down
-    if(dy == 1){
-    for(int i = 0; i < SIZE; i++){
-        for(int j = SIZE -2; j >= 0; j--){
-            if(game->board[i][j] != ' '){
-                if(game->board[i][j] == game->board[i+1][j] /*|| game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]*/){
-                    game->board[i+1][j]++;
-                    game->board[i][j] = ' ';
-                // return true;
-                moved = true;
-                }
-
-            }
-       }
-
-    }}
-    return moved;
+    return result;
 }
+bool update(struct game *game, int dy, int dx){
+    if(dy == 0 && dx == 0)
+    {
+        return 0;
+    }
+    if(dy != 0 && dx != 0)
+    {
+        return 0;
+    }
+    bool is_update = false;
+//right walk
+if (dx == 1) 
+{
+    for (int i = 0; i < SIZE; ++i) 
+    {
+        for (int j = SIZE - 2; j >= 0; --j) 
+        {
+        if (game->board[i][j] != (char)prb  ) 
+        {
+            int temp = j;
+            while (game->board[i][temp + 1] == (char)prb &&  SIZE > temp + 1) 
+            {
+                game->board[i][temp + 1] = game->board[i][temp];
+                game->board[i][temp] = (char)prb;
+                temp++;
+            is_update = true;
+            }
+            if (game->board[i][temp + 1] == game->board[i][temp] && SIZE > temp + 1) 
+            {
+                ++game->board[i][temp + 1];
+                game->score = game->score + krat(game->board[i][temp + 1] - 66);
+                game->board[i][temp] = (char)prb;
+            is_update = true;
+            }
+        }
+        }
+    }   
+}
+
+//left walk
+if (dx == -1) 
+{
+    for (int i = 0; i < SIZE; ++i)
+    {
+        for (int j = 1; j < SIZE; ++j) 
+        {
+        if (game->board[i][j] != (char)prb) 
+        {
+            int temp = j;
+            while ( game->board[i][temp - 1] == (char)prb && temp - 1 >= 0) 
+            {
+                game->board[i][temp - 1] = game->board[i][temp];
+                game->board[i][temp] = (char)prb;
+                --temp;
+                is_update = true;
+            }
+            
+            if (temp - 1 >= 0 && game->board[i][temp - 1] == game->board[i][temp]) 
+            {
+                game->board[i][temp - 1]++;
+                game->score =game->score + krat(game->board[i][temp - 1] - 66);
+                game->board[i][temp] = (char)prb;
+                is_update = true;
+            }
+        }         
+        }
+    }
+}
+//up walk 
+if (dy == -1) 
+{
+    for (int i = 0; i < SIZE; ++i)
+    {
+        for (int j = 1; j < SIZE; ++j) 
+        {
+        if (game->board[j][i] != (char)prb) 
+        {
+            int temp = j;
+            while ( game->board[temp - 1][i] == (char)prb && temp - 1 >= 0) 
+            {
+                game->board[temp - 1][i] = game->board[temp][i];
+                game->board[temp][i] = (char)prb;
+                --temp;
+                is_update = true;
+            }
+            
+            if (temp - 1 >= 0 && game->board[temp - 1][i] == game->board[temp][i]) 
+            {
+                game->board[temp - 1][i]++;
+                game->score =game->score + krat(game->board[temp - 1][i]-66);
+                game->board[temp][i] = (char)prb;
+                is_update = true;
+            }
+          
+        }
+        }
+    }   
+}
+//down
+if (dx == 1) 
+{
+    for (int i = 0; i < SIZE; ++i) 
+    {
+        for (int j = SIZE - 2; j >= 0; --j) 
+        {
+        if (game->board[j][i] != (char)prb) 
+        {
+            int temp = j;
+            while (game->board[temp + 1][i] == (char)prb &&  SIZE > temp + 1) 
+            {
+                game->board[temp + 1][i] = game->board[temp][i];
+                game->board[temp][i] = (char)prb;
+                temp++;
+            is_update = true;
+            }
+            if (game->board[i][temp + 1] == game->board[temp][i] && SIZE > temp + 1) 
+            {
+                ++game->board[temp + 1][i];
+                game->score = game->score + krat(game->board[temp + 1][i] - 66);
+                game->board[temp][i] = (char)prb;
+            is_update = true;
+            }
+        }
+        }
+    }   
+}
+    return is_update;
+}
+
 
 bool is_move_possible(const struct game game){
     for(int i = 0; i < SIZE; i++){

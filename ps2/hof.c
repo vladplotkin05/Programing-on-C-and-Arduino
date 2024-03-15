@@ -7,7 +7,7 @@
 void sort(struct player list[], int size ){
         for(int i = 0; i < size; i++){
         for(int j = 0; j < size - i - 1; j++){
-            if(list[j].score > list[j+1].score){
+            if(list[j].score < list[j+1].score){
                 struct player temp = list[j];
                 list[j] = list[j + 1];
                 list[j + 1] = temp;
@@ -53,10 +53,10 @@ int load(struct player list[]){
 
 bool save(const struct player list[], const int size){
     FILE *pl = fopen(HOF_FILE, "w");
-    if (pl == NULL) {
+    if (pl == NULL || list == NULL || size == 0) {
         return -1;
     }
-    struct player *memory = (struct player*) malloc(size * sizeof(struct player));
+    struct player *memory = (struct player*) malloc((unsigned long) size);
     if(memory == NULL){
         free(memory);
         fclose(pl);
@@ -100,6 +100,6 @@ bool add_player(struct player list[], int* size, const struct player player){
         sort1(list, size, player);
     return 1;
     }
-    return 0;
+    return 1;
 }
 
