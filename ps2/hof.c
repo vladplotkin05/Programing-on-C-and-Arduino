@@ -56,7 +56,7 @@ bool save(const struct player list[], const int size){
     if (pl == NULL || list == NULL || size == 0) {
         return -1;
     }
-    struct player *memory = (struct player*) malloc((unsigned long) size);
+    struct player *memory = (struct player*) calloc(size + 1, sizeof list[0]);  
     if(memory == NULL){
         fclose(pl);
         return 0;
