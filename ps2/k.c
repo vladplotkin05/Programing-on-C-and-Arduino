@@ -126,7 +126,7 @@ if (dy == -1)
     }   
 }
 //down
-if (dx == 1) 
+if (dy == 1) 
 {
     for (int i = 0; i < SIZE; ++i) 
     {
