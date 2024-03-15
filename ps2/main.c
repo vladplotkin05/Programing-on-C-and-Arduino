@@ -22,8 +22,7 @@ int main(){
     update(&game, dy, dx);
     render(game);
     struct player list[10];
-    int size = load;
-    load(list);
+    int size = load(list);
     struct player rrr = {.score = 1024, .name = "VLADOS"};
     add_player(list, &size, rrr);
     save(list, &size);
