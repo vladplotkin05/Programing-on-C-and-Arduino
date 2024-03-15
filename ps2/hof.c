@@ -8,10 +8,9 @@ void sort(struct player list[], int size ){
         for(int i = 0; i < size; i++){
         for(int j = 0; j < size - i - 1; j++){
             if(list[j].score > list[j+1].score){
-                int c = list[j].score;
-                list[j].score = list[j+1].score;
-                list[j+1].score = c ;
-
+                struct player temp = list[j];
+                list[j] = list[j + 1];
+                list[j + 1] = temp;
             }
         }
     }
@@ -57,7 +56,7 @@ bool save(const struct player list[], const int size){
     if (pl == NULL) {
         return -1;
     }
-    struct player *memory = (struct player*) malloc((unsigned long int)size);
+    struct player *memory = (struct player*) malloc(size * sizeof(struct player));
     if(memory == NULL){
         free(memory);
         fclose(pl);
@@ -101,6 +100,6 @@ bool add_player(struct player list[], int* size, const struct player player){
         sort1(list, size, player);
     return 1;
     }
-
+    return 0;
 }
 
