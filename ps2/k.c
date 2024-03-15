@@ -20,7 +20,7 @@ void add_random_tile(struct game *game){
         game->board[row][col] = 'B';
     }
 }    
-bool update(struct game *game, int dy, int dx){
+/*bool update(struct game *game, int dy, int dx){
     if(dy == 0 && dx == 0){
         return 0;
     }
@@ -132,7 +132,84 @@ bool update(struct game *game, int dy, int dx){
 
     }}
     return moved;
+}*/
+bool update(struct game *game, int dy, int dx){
+    if(dy == 0 && dx == 0){
+        return 0;
+    }
+    if(dy != 0 && dx != 0){
+        return 0;
+    }
+    // char new_board[0][0];
+    bool moved = false;
+    //right walk
+    if(dx == 1){
+    for(int i = 0; i < SIZE; i++){
+        for(int j = SIZE - 2 ; j >= 0; j--){
+            if(game->board[i][j] != ' '){
+                if(game->board[i][j] == game->board[i][j+1] /*|| game->board[i][j] == game->board[i][j-1] || game->board[i][j] == game->board[i][j+2])*/){
+                    game->board[i][j+1]++;
+                    game->board[i][j] = ' ';
+                // return true;
+                moved = true;
+                }
+            }
+
+            
+        }
+    }
+    }
+    //left walk
+    if(dx == -1){
+        for(int i = 0; i < SIZE; i++){
+        for(int j = SIZE -2; j >= 0; j--){
+            if(game->board[i][j] != ' '){
+                if(game->board[i][j] == game->board[i][j+1]){
+                    game->board[i][j-1]++;
+                    game->board[i][j] = ' ';
+                // return true;
+                moved = true;
+                }
+
+            }
+       }
+
+    }}
+    //up walk
+    if(dy == -1){
+    for(int i = 0; i < SIZE; i++){
+        for(int j = SIZE -2; j >= 0; j--){
+            if(game->board[i][j] != ' '){
+                if(game->board[i][j] == game->board[i-1][j]){
+                    game->board[i-1][j]++;
+                    game->board[i][j] = ' ';
+                // return true;
+                moved = true;
+                }
+
+            }
+       }
+
+    }}
+    //down
+    if(dy == 1){
+    for(int i = 0; i < SIZE; i++){
+        for(int j = SIZE -2; j >= 0; j--){
+            if(game->board[i][j] != ' '){
+                if(game->board[i][j] == game->board[i+1][j] /*|| game->board[i][j] == game->board[i+2][j] || game->board[i][j] == game->board[i+3][j]*/){
+                    game->board[i+1][j]++;
+                    game->board[i][j] = ' ';
+                // return true;
+                moved = true;
+                }
+
+            }
+       }
+
+    }}
+    return moved;
 }
+
 bool is_move_possible(const struct game game){
     for(int i = 0; i < SIZE; i++){
         for(int j = 0; j < SIZE; j++){
