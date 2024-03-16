@@ -15,6 +15,7 @@ void sort(struct player list[], int size ){
                     break;
                 }
             }
+        }
         for(int i = 0; i < size - 1; i++){
             if(list[i].score == list[i + 1].score){
                 struct player temp = list[i + 1];
@@ -23,9 +24,7 @@ void sort(struct player list[], int size ){
                 break;
             }
         }
-    }
 }
-
 int load(struct player list[]){
     FILE *pl = fopen(HOF_FILE, "r");
     if (pl == NULL) {
@@ -93,6 +92,4 @@ bool add_player(struct player list[], int* size, const struct player player){
     }
     return 1;
 }
-
-
 
