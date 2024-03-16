@@ -5,7 +5,7 @@
 #include "k.h"
 #include<string.h>
 #include"hof.h"
-
+#include"ui.h"
 int main(){
     struct game game = {
     .board = {

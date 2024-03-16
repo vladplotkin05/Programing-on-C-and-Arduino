@@ -3,10 +3,11 @@
 #include<stdbool.h>
 #include<stdio.h>
 #include <string.h>
-
+#include <ncurses.h>
+#include"ui.h"
+#define  BACK_COLOR 103
 #include"k.h"
 #define SIZE 4
-
 
 void add_random_tile(struct game *game){
     int row, col;
@@ -194,5 +195,20 @@ bool is_game_won(const struct game game){
     }
     return false;
 }
-
+int main(){
+initscr();
+struct game game = {
+.score=9940,
+.board={
+	{'A', 'G', 'E', 'E'},
+	{' ', ' ', ' ', 'J'},
+	{'A', ' ', 'J', ' '},
+	{'J', ' ', 'C', ' '}
+}};
+update(&game, 0, 1);
+    render(game);
+    getch();
+    endwin();
+    return 0;
+}
 
