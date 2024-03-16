@@ -1,19 +1,20 @@
 #include <stdlib.h>
 #include<math.h>
 #include<stdbool.h>
+#include<stdio.h>
+#include <string.h>
 
 #include"k.h"
 #define SIZE 4
-#define prb 32
+
+
 void add_random_tile(struct game *game){
     int row, col;
-    // find random, but empty tile
     do{
         row = rand() % SIZE;
         col = rand() % SIZE;
     }while(game->board[row][col] != ' ');
 
-    // place to the random position 'A' or 'B' tile
     if(rand() % 2 == 0){
         game->board[row][col] = 'A';
     }else{
@@ -44,21 +45,21 @@ if (dx == 1)
     {
         for (int j = SIZE - 2; j >= 0; --j) 
         {
-        if (game->board[i][j] != (char)prb  ) 
+        if (game->board[i][j] != *" ") 
         {
             int temp = j;
-            while (game->board[i][temp + 1] == (char)prb &&  SIZE > temp + 1) 
+            while (game->board[i][temp + 1] == *" " &&  SIZE > temp + 1) 
             {
                 game->board[i][temp + 1] = game->board[i][temp];
-                game->board[i][temp] = (char)prb;
+                game->board[i][temp] = *" ";
                 temp++;
             is_update = true;
             }
             if (game->board[i][temp + 1] == game->board[i][temp] && SIZE > temp + 1) 
             {
                 ++game->board[i][temp + 1];
-                game->score = game->score + krat(game->board[i][temp + 1] - 66);
-                game->board[i][temp] = (char)prb;
+                game->score = game->score + krat(game->board[i][temp + 1] - 64);
+                game->board[i][temp] = *" ";
             is_update = true;
             }
         }
@@ -73,13 +74,13 @@ if (dx == -1)
     {
         for (int j = 1; j < SIZE; ++j) 
         {
-        if (game->board[i][j] != (char)prb) 
+        if (game->board[i][j] != *" ") 
         {
             int temp = j;
-            while ( game->board[i][temp - 1] == (char)prb && temp - 1 >= 0) 
+            while ( game->board[i][temp - 1] == *" " && temp - 1 >= 0) 
             {
                 game->board[i][temp - 1] = game->board[i][temp];
-                game->board[i][temp] = (char)prb;
+                game->board[i][temp] = *" ";
                 --temp;
                 is_update = true;
             }
@@ -87,8 +88,8 @@ if (dx == -1)
             if (temp - 1 >= 0 && game->board[i][temp - 1] == game->board[i][temp]) 
             {
                 game->board[i][temp - 1]++;
-                game->score =game->score + krat(game->board[i][temp - 1] - 66);
-                game->board[i][temp] = (char)prb;
+                game->score = game->score + krat(game->board[i][temp + 1] - 64);
+                game->board[i][temp] = *" ";
                 is_update = true;
             }
         }         
@@ -102,13 +103,13 @@ if (dy == -1)
     {
         for (int j = 1; j < SIZE; ++j) 
         {
-        if (game->board[j][i] != (char)prb) 
+        if (game->board[j][i] != *" ") 
         {
             int temp = j;
-            while ( game->board[temp - 1][i] == (char)prb && temp - 1 >= 0) 
+            while ( game->board[temp - 1][i] == *" " && temp - 1 >= 0) 
             {
                 game->board[temp - 1][i] = game->board[temp][i];
-                game->board[temp][i] = (char)prb;
+                game->board[temp][i] = *" ";
                 --temp;
                 is_update = true;
             }
@@ -116,8 +117,8 @@ if (dy == -1)
             if (temp - 1 >= 0 && game->board[temp - 1][i] == game->board[temp][i]) 
             {
                 game->board[temp - 1][i]++;
-                game->score =game->score + krat(game->board[temp - 1][i]-66);
-                game->board[temp][i] = (char)prb;
+                game->score = game->score + krat(game->board[i][temp + 1] - 64);
+                game->board[temp][i] = *" ";
                 is_update = true;
             }
           
@@ -132,21 +133,21 @@ if (dy == 1)
     {
         for (int j = SIZE - 2; j >= 0; --j) 
         {
-        if (game->board[j][i] != (char)prb) 
+        if (game->board[j][i] != *" ") 
         {
             int temp = j;
-            while (game->board[temp + 1][i] == (char)prb &&  SIZE > temp + 1) 
+            while (game->board[temp + 1][i] == *" " &&  SIZE > temp + 1) 
             {
                 game->board[temp + 1][i] = game->board[temp][i];
-                game->board[temp][i] = (char)prb;
+                game->board[temp][i] = *" ";
                 temp++;
             is_update = true;
             }
             if (game->board[i][temp + 1] == game->board[temp][i] && SIZE > temp + 1) 
             {
                 ++game->board[temp + 1][i];
-                game->score = game->score + krat(game->board[temp + 1][i] - 66);
-                game->board[temp][i] = (char)prb;
+                game->score = game->score + krat(game->board[i][temp + 1] - 64);
+                game->board[temp][i] = *" ";
             is_update = true;
             }
         }

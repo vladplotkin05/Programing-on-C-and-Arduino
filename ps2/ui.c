@@ -55,21 +55,5 @@ void render(const struct game game){
 
     refresh();
 }
-// int main(){
-//     initscr();
-//     // getch();
-//     struct game game = {
-//     .board = {
-//         {'A', 'C', 'C', 'j'},
-//         {'A', 'G', 'E', 'G'},
-//         {'A', 'J', 'C', 'B'},
-//         {'A', 'E', 'E', 'j'}
-//     },
-//     .score = 1234
-//     };
-//     render(game);
-//     getch();
-//     endwin();
-//     return 0;
-// }   
+   
 
