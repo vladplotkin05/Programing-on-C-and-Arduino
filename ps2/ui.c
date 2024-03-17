@@ -3,7 +3,6 @@
 #include <string.h>
 #define  BACK_COLOR 103
 #include "k.h"
-#include"ui.h"
 
 void render(const struct game game){
     start_color();

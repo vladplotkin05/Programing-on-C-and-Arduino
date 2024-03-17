@@ -92,4 +92,23 @@ bool add_player(struct player list[], int* size, const struct player player){
     }
     return 1;
 }
+// int main(){
+
+//     struct player rrr = {.name="Bill", .score=1435};
+// int size=10;
+// struct player list[10] = {
+//     {.score= 1814, .name="Manager"},
+//     {.score= 1732, .name="Jack"},
+//     {.score= 1704, .name="Manager"},
+//     {.score= 1571, .name="Jack"},
+//     {.score= 1571, .name="Manager"},
+//     {.score= 1471, .name="Manager"},
+//     {.score= 1103, .name="Samuel"},
+//     {.score=  793, .name="Manager"},
+//     {.score=  731, .name="John"},
+//     {.score=  365, .name="Sue"}
+// };
+//     add_player(list, &size, rrr);
+//     save(list, size);
+// }
 
