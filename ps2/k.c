@@ -26,7 +26,6 @@ int krat(int n) {
     }
     return result;
 }
-
 bool update(struct game *game, int dy, int dx) {
     if (dy == 0 && dx == 0)
     {
@@ -34,9 +33,11 @@ bool update(struct game *game, int dy, int dx) {
     }
     if(dy != 0 && dx != 0)
     {
-        return 0;
+        return false;
     }
+
     bool is_update = false;
+    bool merged[SIZE][SIZE] = {false};
 
     // right
     if (dx == 1) {
@@ -50,11 +51,12 @@ bool update(struct game *game, int dy, int dx) {
                         temp++;
                         is_update = true;
                     }
-                    if (temp + 1 < SIZE && game->board[i][temp + 1] == game->board[i][temp]) {
+                    if (temp + 1 < SIZE && game->board[i][temp + 1] == game->board[i][temp] &&!merged[i][temp+1]) {
                         game->board[i][temp + 1]++;
                         game->score += krat(game->board[i][temp + 1] - 64);
                         game->board[i][temp] = ' ';
                         is_update = true;
+                        merged[i][temp+1] = true;
                     }
                 }
             }
@@ -73,11 +75,13 @@ bool update(struct game *game, int dy, int dx) {
                         temp--;
                         is_update = true;
                     }
-                    if (temp - 1 >= 0 && game->board[i][temp - 1] == game->board[i][temp]) {
+                    if (temp - 1 >= 0 && game->board[i][temp - 1] == game->board[i][temp] && !merged[i][temp-1]) {
                         game->board[i][temp - 1]++;
                         game->score += krat(game->board[i][temp - 1] - 64);
                         game->board[i][temp] = ' ';
                         is_update = true;
+                        merged[i][temp-1] = true;
+                        //break
                     }
                 }
             }
@@ -96,11 +100,13 @@ bool update(struct game *game, int dy, int dx) {
                         temp--;
                         is_update = true;
                     }
-                    if (temp - 1 >= 0 && game->board[temp - 1][j] == game->board[temp][j]) {
+                    if (temp - 1 >= 0 && game->board[temp - 1][j] == game->board[temp][j] && !merged[temp-1][j]) {
                         game->board[temp - 1][j]++;
                         game->score += krat(game->board[temp - 1][j] - 64);
                         game->board[temp][j] = ' ';
                         is_update = true;
+                        merged[temp-1][j] = true;
+                        // break;
                     }
                 }
             }
@@ -119,11 +125,13 @@ bool update(struct game *game, int dy, int dx) {
                         temp++;
                         is_update = true;
                     }
-                    if (temp + 1 < SIZE && game->board[temp + 1][j] == game->board[temp][j]) {
+                    if (temp + 1 < SIZE && game->board[temp + 1][j] == game->board[temp][j] && !merged[temp+1][j]) {
                         game->board[temp + 1][j]++;
                         game->score += krat(game->board[temp + 1][j] - 64);
                         game->board[temp][j] = ' ';
                         is_update = true;
+                        // break;
+                        merged[temp+1][j] = true;
                     }
                 }
             }
@@ -181,19 +189,16 @@ bool is_game_won(const struct game game){
 // // }};
 // // update(&game, -1, 0);
 // struct game game = {
-// .score=6414,
+// .score=4564,
 // .board={
-// 	{' ', ' ', 'A', ' '},
-// 	{'B', 'J', 'I', ' '},
-// 	{'D', ' ', 'J', ' '},
-// 	{' ', 'J', 'J', 'D'}
+// 	{'F', ' ', 'J', ' '},
+// 	{' ', 'I', 'G', ' '},
+// 	{' ', ' ', ' ', 'J'},
+// 	{'F', 'F', 'G', ' '}
 // }};
 // update(&game, 0, -1);
-// endwin();
 //     render(game);
 //     getch();
 //     endwin();
- 
-    
 //     return 0;
 // }
