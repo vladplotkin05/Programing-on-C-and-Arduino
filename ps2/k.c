@@ -5,7 +5,6 @@
 #include <string.h>
 #include"k.h"
 #define SIZE 4
-
 void add_random_tile(struct game *game){
     int row, col;
     do{
@@ -192,4 +191,31 @@ bool is_game_won(const struct game game){
     }
     return false;
 }
-
+// int main(){
+//     initscr();
+// //     struct game game = {
+// // .score=2522,
+// // .board={
+// // 	{'A', 'A', 'J', ' '},
+// // 	{'I', ' ', 'E', 'B'},
+// // 	{'J', 'I', 'E', ' '},
+// // 	{' ', 'I', 'F', 'A'}
+// // }};
+// // update(&game, -1, 0);
+// struct game game = {
+// .score=6414,
+// .board={
+// 	{' ', ' ', 'A', ' '},
+// 	{'B', 'J', 'I', ' '},
+// 	{'D', ' ', 'J', ' '},
+// 	{' ', 'J', 'J', 'D'}
+// }};
+// update(&game, 0, -1);
+// endwin();
+//     render(game);
+//     getch();
+//     endwin();
+ 
+    
+//     return 0;
+// }

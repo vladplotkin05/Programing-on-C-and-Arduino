@@ -4,24 +4,28 @@
 #include <stdio.h>
 #include"hof.h"
 
-void sort(struct player list[], int size ){
-        for(int i = 0; i < size - 1; i++){
-            for(int j = i + 1; j < size; j++){
-                if(list[i].score < list[j].score){
-                    struct player temp = list[i];
-                    list[i] = list[j];
-                    list[j] = temp;
-                    i = -1;
-                    break;
-                }
+void sort(struct player list[], int size) {
+    for (int i = 0; i < size - 1; ++i) {
+        for (int j = 0; j < size - i - 1; ++j) {
+            if (list[j].score < list[j + 1].score) {
+                struct player temp = list[j];
+                list[j] = list[j + 1];
+                list[j + 1] = temp;
             }
         }
-        for(int i = 0; i < size - 1; i++){
-            if(list[i].score == list[i + 1].score){
-                struct player temp = list[i + 1];
-                list[i + 1] = list[i];
-                list[i] = temp;
-                break;
+    }
+}
+void sort1(struct player list[], int* size, struct player player){
+        sort(list, (*size));
+        for(int j = 0; j < (*size); j++){
+            if( j != 0){
+                if(0==strcmp(player.name, list[j].name) && player.score == list[j].score){
+                    if(list[j-1].score == list[j].score){
+                        list[j] = list[j-1];
+                        list[j-1] = player;
+                    }
+                    return;
+                }
             }
         }
 }
@@ -79,7 +83,7 @@ bool add_player(struct player list[], int* size, const struct player player){
     if((*size) < 10){
         list[(*size)] = player;
         (*size)++;
-        sort(list, *size);
+        sort1(list, size, player);
     return 1;
     }
     else{
@@ -87,28 +91,10 @@ bool add_player(struct player list[], int* size, const struct player player){
             return 0;
         }
         list[*size - 1] = player;
-        sort(list, *size);
+        sort1(list, size, player);
     return 1;
     }
     return 1;
 }
-// int main(){
 
-//     struct player rrr = {.name="Bill", .score=1435};
-// int size=10;
-// struct player list[10] = {
-//     {.score= 1814, .name="Manager"},
-//     {.score= 1732, .name="Jack"},
-//     {.score= 1704, .name="Manager"},
-//     {.score= 1571, .name="Jack"},
-//     {.score= 1571, .name="Manager"},
-//     {.score= 1471, .name="Manager"},
-//     {.score= 1103, .name="Samuel"},
-//     {.score=  793, .name="Manager"},
-//     {.score=  731, .name="John"},
-//     {.score=  365, .name="Sue"}
-// };
-//     add_player(list, &size, rrr);
-//     save(list, size);
-// }
 
