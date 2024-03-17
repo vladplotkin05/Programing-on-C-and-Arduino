@@ -29,8 +29,13 @@ int krat(int n) {
 
 bool update(struct game *game, int dy, int dx) {
     if (dy == 0 && dx == 0)
+    {
         return false;
-
+    }
+    if(dy != 0 && dx != 0)
+    {
+        return 0;
+    }
     bool is_update = false;
 
     // right
