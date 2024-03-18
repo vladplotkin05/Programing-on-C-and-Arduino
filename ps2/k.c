@@ -42,11 +42,12 @@ bool update(struct game *game, int dy, int dx) {
     // right
     if (dx == 1) {
   int max = 3;
+   int  temp = 0;
         for (int i = 0; i < SIZE; ++i) {
       max = 3;
             for (int j = SIZE - 2; j >= 0; --j) {
                 if (game->board[i][j] != ' ') {
-                    int temp = j;
+                    temp = j;
                     while (game->board[i][temp + 1] == ' ' && temp + 1 < SIZE) {
                         game->board[i][temp + 1] = game->board[i][temp];
                         game->board[i][temp] = ' ';
@@ -68,11 +69,12 @@ bool update(struct game *game, int dy, int dx) {
     // left
     if (dx == -1) {
   int max = 0;
+  int  temp = 0;
         for (int i = 0; i < SIZE; ++i) {
       max = 0;
             for (int j = 1; j < SIZE; ++j) {
                 if (game->board[i][j] != ' ') {
-                    int temp = j;
+                    temp = j;
                     while (game->board[i][temp - 1] == ' ' && temp - 1 >= 0) {
                         game->board[i][temp - 1] = game->board[i][temp];
                         game->board[i][temp] = ' ';
@@ -95,11 +97,12 @@ bool update(struct game *game, int dy, int dx) {
     // up
     if (dy == -1) {
   int max = 0;
+   int  temp = 0;
         for (int j = 0; j < SIZE; ++j) {
       max = 0;
             for (int i = 1; i < SIZE; ++i) {
                 if (game->board[i][j] != ' ') {
-                    int temp = i;
+                     temp = i;
                     while (game->board[temp - 1][j] == ' ' && temp - 1 >= 0) {
                         game->board[temp - 1][j] = game->board[temp][j];
                         game->board[temp][j] = ' ';
@@ -122,11 +125,12 @@ bool update(struct game *game, int dy, int dx) {
     // down
     if (dy == 1) {
   int max = 3;
+   int  temp = 0;
         for (int j = 0; j < SIZE; ++j) {
       max = 3;
             for (int i = SIZE - 2; i >= 0; --i) {
                 if (game->board[i][j] != ' ') {
-                    int temp = i;
+                     temp = i;
                     while (game->board[temp + 1][j] == ' ' && temp + 1 < SIZE) {
                         game->board[temp + 1][j] = game->board[temp][j];
                         game->board[temp][j] = ' ';
@@ -186,17 +190,17 @@ bool is_game_won(const struct game game){
     return false;
 }
 // int main(){
-//     initscr();
-// //     struct game game = {
-// // .score=2522,
-// // .board={
-// // 	{'A', 'A', 'J', ' '},
-// // 	{'I', ' ', 'E', 'B'},
-// // 	{'J', 'I', 'E', ' '},
-// // 	{' ', 'I', 'F', 'A'}
-// // }};
-// // update(&game, -1, 0);
-// // 
+// //     initscr();
+// // //     struct game game = {
+// // // .score=2522,
+// // // .board={
+// // // 	{'A', 'A', 'J', ' '},
+// // // 	{'I', ' ', 'E', 'B'},
+// // // 	{'J', 'I', 'E', ' '},
+// // // 	{' ', 'I', 'F', 'A'}
+// // // }};
+// // // update(&game, -1, 0);
+// // // 
 // struct game game = {
 // .score=5079,
 // .board={
@@ -206,8 +210,8 @@ bool is_game_won(const struct game game){
 // 	{'G', 'J', 'G', 'H'}
 // }};
 // update(&game, 1, 0);
-//     render(game);
-//     getch();
-//     endwin();
+// //     render(game);
+// //     getch();
+// //     endwin();
 //     return 0;
 // }
