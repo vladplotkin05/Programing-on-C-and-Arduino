@@ -38,16 +38,21 @@ bool update(struct game *game, int dy, int dx) {
         return 0;
     }
     bool is_update = false;
+   int  temp = 0;
     
     // right
     if (dx == 1) {
   int max = 3;
-   int  temp = 0;
+//    int  temp = 0;
         for (int i = 0; i < SIZE; ++i) {
       max = 3;
             for (int j = SIZE - 2; j >= 0; --j) {
                 if (game->board[i][j] != ' ') {
                     temp = j;
+                    // if(game->board[i][temp+1] == NULL ){
+                    //     game->board[i][temp+1] = ' ';
+                    // }
+
                     while (game->board[i][temp + 1] == ' ' && temp + 1 < SIZE) {
                         game->board[i][temp + 1] = game->board[i][temp];
                         game->board[i][temp] = ' ';
@@ -69,12 +74,15 @@ bool update(struct game *game, int dy, int dx) {
     // left
     if (dx == -1) {
   int max = 0;
-  int  temp = 0;
+//   int  temp = 0;
         for (int i = 0; i < SIZE; ++i) {
       max = 0;
             for (int j = 1; j < SIZE; ++j) {
                 if (game->board[i][j] != ' ') {
                     temp = j;
+                    // if(game->board[i][temp-1] == NULL ){
+                    //     game->board[i][temp-1] = ' ';
+                    // }
                     while (game->board[i][temp - 1] == ' ' && temp - 1 >= 0) {
                         game->board[i][temp - 1] = game->board[i][temp];
                         game->board[i][temp] = ' ';
@@ -97,12 +105,15 @@ bool update(struct game *game, int dy, int dx) {
     // up
     if (dy == -1) {
   int max = 0;
-   int  temp = 0;
+//    int  temp = 0;
         for (int j = 0; j < SIZE; ++j) {
       max = 0;
             for (int i = 1; i < SIZE; ++i) {
                 if (game->board[i][j] != ' ') {
                      temp = i;
+                    // if(game->board[temp-1][j] == NULL ){
+                    //     game->board[temp-1][j] = ' ';
+                    // }
                     while (game->board[temp - 1][j] == ' ' && temp - 1 >= 0) {
                         game->board[temp - 1][j] = game->board[temp][j];
                         game->board[temp][j] = ' ';
@@ -125,12 +136,15 @@ bool update(struct game *game, int dy, int dx) {
     // down
     if (dy == 1) {
   int max = 3;
-   int  temp = 0;
+//    int  temp = 0;
         for (int j = 0; j < SIZE; ++j) {
       max = 3;
             for (int i = SIZE - 2; i >= 0; --i) {
                 if (game->board[i][j] != ' ') {
-                     temp = i;
+                    temp = i;
+                    // if(game->board[temp+1][j] == NULL ){
+                    //     game->board[temp+1][j] = ' ';
+                    // }
                     while (game->board[temp + 1][j] == ' ' && temp + 1 < SIZE) {
                         game->board[temp + 1][j] = game->board[temp][j];
                         game->board[temp][j] = ' ';
