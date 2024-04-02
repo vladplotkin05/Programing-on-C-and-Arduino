@@ -15,20 +15,7 @@ void sort(struct player list[], int size) {
         }
     }
 }
-// void sort1(struct player list[], int* size, struct player player){
-//         sort(list, (*size));
-//         for(int j = 0; j < (*size); j++){
-//             if( j != 0){
-//                 if(0==strcmp(player.name, list[j].name) && player.score == list[j].score){
-//                     if(list[j-1].score == list[j].score){
-//                         list[j] = list[j-1];
-//                         list[j-1] = player;
-//                     }
-//                     return;
-//                 }
-//             }
-//         }
-// }
+
 void insort(struct player list[], int* size, struct player player) {
     int i = *size - 1;
     while (i >= 0 && list[i].score <= player.score) {
