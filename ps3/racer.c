@@ -44,6 +44,7 @@ int main(){
         }
     double *length = calloc((unsigned int)n, sizeof(double)); 
         if(length == NULL){
+            free(speed);
             return -1;
         }
 
