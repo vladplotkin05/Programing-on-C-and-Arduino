@@ -1,5 +1,4 @@
 #include<stdio.h>
-#include<math.h>
 #include<stdlib.h>
 
 double timepart(double *speed, double *length, double k, int n){
@@ -9,15 +8,16 @@ double timepart(double *speed, double *length, double k, int n){
         sum += (length[i]/(speed[i] + k));
         }
         else{
-            sum+= 1000000;// because length/(speed[i]+k)~= 0 
+            // sum += 100000;// because length/(speed[i]+k)~= 0 
+        return 1000000;
         } 
     }
     return sum;
 }
 
 double racer(double *speed, double *length, int n,double time){
-    double right = 1000000;
-    double left = -1000000;
+    double right = 100000;
+    double left = -100000;
     // while(((right - left) > pow(10,-9)) || ((right - left) < pow(10,-9))){
     while((right - left) > 1e-9){
         
@@ -36,8 +36,7 @@ double racer(double *speed, double *length, int n,double time){
 int main(){
     int n;
     double time;
-    scanf("%d",&n);
-    scanf("%lf",&time);
+    scanf("%d %lf", &n, &time);
     double *speed = calloc((unsigned int)n, sizeof(double)); 
         if(speed == NULL){
             return -1;
@@ -49,8 +48,7 @@ int main(){
         }
 
     for(int i = 0; i < n; i++){
-        scanf("%lf", &length[i]);   
-        scanf("%lf", &speed[i]);
+        scanf("%lf %lf", &length[i], &speed[i]);
     }
     double k = racer(speed,length,n,time);
     printf("%.9lf\n", k);
