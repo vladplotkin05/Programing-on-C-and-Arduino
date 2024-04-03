@@ -1,15 +1,14 @@
 #include<stdio.h>
 #include<stdlib.h>
-
+#include<math.h>
 double timepart(double *speed, double *length, double k, int n){
     double sum = 0.0;
     for(int i = 0; i < n; i++){
-        if((speed[i] + k) != 0){
+        if((speed[i] + k) > 0){
         sum += (length[i]/(speed[i] + k));
         }
         else{
-            // sum += 100000;// because length/(speed[i]+k)~= 0 
-        return 1000000;
+            return 10000000000;
         } 
     }
     return sum;
@@ -18,19 +17,16 @@ double timepart(double *speed, double *length, double k, int n){
 double racer(double *speed, double *length, int n,double time){
     double right = 100000;
     double left = -100000;
-    // while(((right - left) > pow(10,-9)) || ((right - left) < pow(10,-9))){
-    while((right - left) > 1e-9){
-        
-        // while ((right - left) > 1e-6) {
+    while(fabs(left-right)>pow(10,-10)){
         double time1 = timepart(speed,length,((left+right)/2),n);
         if(time > time1){
-            left = (left+right)/2;
-        }
-        else{
             right = (left+right)/2;
         }
+        else{
+            left = (left+right)/2;
+        }
     }
-    return -right;
+    return left;
 }
 
 int main(){
