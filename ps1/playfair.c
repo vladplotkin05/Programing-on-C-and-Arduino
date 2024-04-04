@@ -1,8 +1,8 @@
-#include<stdio.h>
-#include<ctype.h>
-#include<string.h>
-#include<stdbool.h>
-#include<stdlib.h>
+#include <stdio.h>
+#include <ctype.h>
+#include <string.h>
+#include <stdbool.h>
+#include <stdlib.h>
 
 #define ALPHA "ABCDEFGHIJKLMNOPQRSTUVXYZ"
 char* insert_spaces(const char* str) {
@@ -22,40 +22,39 @@ char* insert_spaces(const char* str) {
     
     return new_str;
 }
-char* playfair_encrypt(const char* key, const char* text){
-    if(key == NULL){
+char* playfair_encrypt(const char* key, const char* text) {
+    if(key == NULL) {
         return NULL;
     }
-    if(text == NULL){
+    if(text == NULL) {
         return NULL;
     }
     char *result = (char*)calloc(strlen(text) + 1, sizeof(char));
     if (result == NULL) {
-            return NULL; 
+        return NULL; 
     }
     int a = 0;
     int res = 0;
     int final;
-    for(int i = 0; i < strlen(text); i++){
+    for(int i = 0; i < strlen(text); i++) {
         final = 0;
-        if(text[i] != ' ' && !isalpha(text[i])){
+        if(text[i] != ' ' && !isalpha(text[i])) {
             free(result);
             return NULL;
         }
-        if(i < strlen(text) - 1 && toupper(text[i]) == toupper(text[i + 1]) && isalpha(text[i]) && text[i] != 'X' && text[i] != 'x' && res == 0){
+        if(i < strlen(text) - 1 && toupper(text[i]) == toupper(text[i + 1]) && isalpha(text[i]) && text[i] != 'X' && text[i] != 'x' && res == 0) {
             result[a++] = toupper(text[i]);
-            // result[a++] = 'X';
-    if(strlen(result) % 2 != 0){
-        result[a++] = 'X';
-        result[a] = '\0';
-    }
+        if(strlen(result) % 2 != 0){
+            result[a++] = 'X';
+            result[a] = '\0';
+        }
 
             result[a++] = toupper(text[i + 1]);
             i++;
             final = 1;
 
         }
-        if(isalpha(text[i]) && final == 0){
+        if(isalpha(text[i]) && final == 0) {
             if(res == 0){
                 res = 1;
             }
@@ -67,31 +66,31 @@ char* playfair_encrypt(const char* key, const char* text){
     }
     result[a] = '\0';
     for(int j = 0; j < strlen(result); j++){
-        if(result[j] == 'w' || result[j] == 'W'){
+        if(result[j] == 'w' || result[j] == 'W') {
             result[j] = 'V';
         }
     }
-    if(strlen(result) % 2 != 0){
+    if(strlen(result) % 2 != 0) {
         result[a++] = 'X';
         result[a] = '\0';
     }
     
     char *memory = (char*)calloc(strlen(key) + 1, sizeof(char));   
     if (memory == NULL) {
-            free(result);
-            return NULL; 
+        free(result);
+        return NULL; 
     }
     int  b = 0;
-    for(int i = 0; i < strlen(key); i++){
-        if(key[i] != ' ' && !isalpha(key[i])){
+    for(int i = 0; i < strlen(key); i++) {
+        if(key[i] != ' ' && !isalpha(key[i])) {
             free(memory);
-             free(result);
+            free(result);
             return NULL;
         }                            
         memory[b++] = toupper(key[i]);
     }
     memory[b] = '\0';
-    for(int j = 0; j < strlen(memory); j++){
+    for(int j = 0; j < strlen(memory); j++) {
         if(memory[j] == 'w' || memory[j] == 'W'){
             memory[j] = 'V';
         }
@@ -100,34 +99,34 @@ char* playfair_encrypt(const char* key, const char* text){
     int index = 0;
     int k = 0;
     for(int j = 0; j < 25; j++){
-            if(index < strlen(memory)){
+            if(index < strlen(memory)) {
                 char ch = toupper(memory[index]);
-                if(ch != ' ' && strchr(matrix, ch) == NULL){
+                if(ch != ' ' && strchr(matrix, ch) == NULL) {
                     matrix[j] = ch;
                     matrix[j + 1] = '\0';
                     index++;
                 }
-                else{
+                else {
                     index++;
                     j--;
                 }
             }
-        else{
+            else {
                 char ch = ALPHA[k];
-                if(ch != ' ' && strchr(matrix, ch) == NULL){
+                if(ch != ' ' && strchr(matrix, ch) == NULL) {
                     matrix[j] = ch;
                     matrix[j + 1] = '\0';
                 }
-                else{
+                else {
                     j--;
                 }
                 k++;
-        }
+            }
     }
     int help = 0;
     char result1[5][5];
-    for(int j = 0; j < 5; j++){
-        for(int i = 0; i < 5; i++){
+    for(int j = 0; j < 5; j++) {
+        for(int i = 0; i < 5; i++) {
            result1[j][i] = matrix[help++];
         }
     }
@@ -135,40 +134,40 @@ char* playfair_encrypt(const char* key, const char* text){
     int x2 = -1;
     int y1 = -1;
     int y2 = -1;
-    for(int i = 0; i < strlen(result); i+=2){
+    for(int i = 0; i < strlen(result); i+=2) {
         for(int c = 0; c < 5; c++){
-            for(int j = 0; j < 5; j++){
-                if(result[i] == result1[c][j]){
+            for(int j = 0; j < 5; j++) {
+                if(result[i] == result1[c][j]) {
                     x1 = j;
                     y1 = c;
                 }
-               if(result[i+1] == result1[c][j]){
+               if(result[i+1] == result1[c][j]) {
                     x2 = j;
                     y2 = c;
                 }
             }
         }
-        if(x1 == x2){
+        if(x1 == x2) {
             y1++;
             y2++;
-            if(y1 > 4){
+            if(y1 > 4) {
                 y1 = 0;
             } 
-            if(y2 > 4){
+            if(y2 > 4) {
                 y2 = 0;
             }
         }
-        else if(y1 == y2){
+        else if(y1 == y2) {
             x1++;
             x2++;
-            if(x1 > 4){
+            if(x1 > 4) {
                 x1 = 0;
             } 
-            if(x2 > 4){
+            if(x2 > 4) {
                 x2 = 0;
             }
         }
-        else{
+        else {
             int x = x1;
             x1 = x2;
             x2 = x;
@@ -177,9 +176,9 @@ char* playfair_encrypt(const char* key, const char* text){
         result[i+1] = result1[y2][x2];
     }
     char *sss = insert_spaces(result);
-    if(sss == NULL){
+    if(sss == NULL) {
         free(result);
-    free(memory);
+        free(memory);
     return NULL;
     }
     free(result);
@@ -187,14 +186,14 @@ char* playfair_encrypt(const char* key, const char* text){
     return sss;
 }
  char* playfair_decrypt(const char* key, const char* text){
-    if(key == NULL){
+    if(key == NULL) {
         return NULL;
     }
-    if(text == NULL){
+    if(text == NULL) {
         return NULL;
     }
-    for(int i = 0; i < strlen(text); i++){
-        if(text[i] == 'W' || text[i] == 'w'){
+    for(int i = 0; i < strlen(text); i++) {
+        if(text[i] == 'W' || text[i] == 'w') {
             return NULL;
         }
     }
@@ -204,8 +203,8 @@ char* playfair_encrypt(const char* key, const char* text){
             return NULL; 
     }
     int  b = 0;
-    for(int i = 0; i < strlen(key); i++){
-        if(key[i] != ' ' && !isalpha(key[i])){
+    for(int i = 0; i < strlen(key); i++) {
+        if(key[i] != ' ' && !isalpha(key[i])) {
             free(memory);
             return NULL;
         }                            
@@ -213,16 +212,16 @@ char* playfair_encrypt(const char* key, const char* text){
     }
     memory[b] = '\0';
 
-    for(int j = 0; j < strlen(memory); j++){
-        if(memory[j] == 'w' || memory[j] == 'W'){
+    for(int j = 0; j < strlen(memory); j++) {
+        if(memory[j] == 'w' || memory[j] == 'W') {
             memory[j] = 'V';
         }
     }
     char matrix[25];
     int index = 0;
     int k = 0;
-    for(int j = 0; j < 25; j++){
-            if(index < strlen(memory)){
+    for(int j = 0; j < 25; j++) {
+            if(index < strlen(memory)) {
                 char ch = toupper(memory[index]);
                 if(ch != ' ' && strchr(matrix, ch) == NULL){
                     matrix[j] = ch;
@@ -234,7 +233,7 @@ char* playfair_encrypt(const char* key, const char* text){
                     j--;
                 }
             }
-        else{
+            else {
                 char ch = ALPHA[k];
                 if(ch != ' ' && strchr(matrix, ch) == NULL){
                     matrix[j] = ch;
@@ -244,20 +243,20 @@ char* playfair_encrypt(const char* key, const char* text){
                     j--;
                 }
                 k++;
-        }
+            }
     }
     int help = 0;
     char result1[5][5];
-    for(int j = 0; j < 5; j++){
-        for(int i = 0; i < 5; i++){
+    for(int j = 0; j < 5; j++) {
+        for(int i = 0; i < 5; i++) {
            result1[j][i] = matrix[help++];
         }
     }
 
     //for text
     int count=0;
-    for(int i = 0; i < strlen(text); i++){
-        if(isalpha(text[i])){
+    for(int i = 0; i < strlen(text); i++) {
+        if(isalpha(text[i])) {
             count++;
         }
     }
@@ -267,9 +266,9 @@ char* playfair_encrypt(const char* key, const char* text){
         return NULL; 
     }
     int c=0;
-    for(int i = 0; i < strlen(text); i++){
-        if(isalpha(text[i])){
-            brain[c]=text[i];
+    for(int i = 0; i < strlen(text); i++) {
+        if(isalpha(text[i])) {
+            brain[c] = text[i];
             c++;
         }
     }
@@ -277,46 +276,46 @@ char* playfair_encrypt(const char* key, const char* text){
     int x2 = -1;
     int y1 = -1;
     int y2 = -1;
-    for(int i = 0; i < count; i+=2){
-        for(int c = 0; c < 5; c++){
-            for(int j = 0; j < 5; j++){
-                if(brain[i] == result1[c][j]){
+    for(int i = 0; i < count; i += 2) {
+        for(int c = 0; c < 5; c++) {
+            for(int j = 0; j < 5; j++) {
+                if(brain[i] == result1[c][j]) {
                     x1 = j;
                     y1 = c;
                 }
-               if(brain[i+1] == result1[c][j]){
+               if(brain[i + 1] == result1[c][j]) {
                     x2 = j;
                     y2 = c;
                 }
             }
         }
-        if(x1 == x2){
+        if(x1 == x2) {
             y1--;
             y2--;
-            if(y1 < 0){
+            if(y1 < 0) {
                 y1 = 4;
             } 
-            if(y2 < 0){
+            if(y2 < 0) {
                 y2 = 4;
             }
         }
-        else if(y1 == y2){
+        else if(y1 == y2) {
             x1--;
             x2--;
-            if(x1 < 0){
+            if(x1 < 0) {
                 x1 = 4;
             } 
-            if(x2 < 0){
+            if(x2 < 0) {
                 x2 = 4;
             }
         }
-        else{
+        else {
             int x = x1;
             x1 = x2;
             x2 = x;
         }
         brain[i] = result1[y1][x1];
-        brain[i+1] = result1[y2][x2];
+        brain[i + 1] = result1[y2][x2];
     }
     free(memory);
     return brain;
