@@ -1,23 +1,23 @@
-#include<stdio.h>
+#include <stdio.h>
 #define SIZE 100
 
-void cheese(){
+void cheese() {
     int count;
     int count1;
     scanf("%d   %d", &count, &count1);
-    if(count == 0){
-        for(int i = 0; i < count1; i++){
-            printf("%.6f\n",(float) (100/count1));
+    if(count == 0) {
+        for(int i = 0; i < count1; i++) {
+            printf("%.6f\n", (float)(100 / count1));
         }
-        return ;
+        return;
     }
-    if(count1 == 1){
-        printf("%.6f\n",(float) 100.0);
+    if(count1 == 1) {
+        printf("%.6f\n", (float)100.0);
     }
 }
 
 
-int main(){
+int main() {
     cheese();
     return 0;
 }

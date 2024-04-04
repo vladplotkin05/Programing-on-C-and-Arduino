@@ -1,8 +1,8 @@
-#include<stdbool.h>
-#include<string.h>
-#include<stdlib.h>
+#include <stdbool.h>
+#include <string.h>
+#include <stdlib.h>
 #include <stdio.h>
-#include"hof.h"
+#include "hof.h"
 
 void sort(struct player list[], int size) {
     for (int i = 0; i < size - 1; ++i) {
@@ -25,7 +25,7 @@ void insort(struct player list[], int* size, struct player player) {
     list[i + 1] = player;
     (*size)++;
 }             
-int load(struct player list[]){
+int load(struct player list[]) {
     FILE *pl = fopen(HOF_FILE, "r");
     if (pl == NULL) {
         return -1;
@@ -54,34 +54,34 @@ bool save(const struct player list[], const int size){
         return -1;
     }
     struct player *memory = calloc((unsigned long) size, sizeof(list[0]));  
-    if(memory == NULL){
+    if(memory == NULL) {
         fclose(pl);
         return 0;
     }
-    for(int i = 0; i < size; i++){
+    for(int i = 0; i < size; i++) {
         memory[i] = list[i];
     }
 
     sort(memory,size);
-    for(int i = 0; i < size ;i++){
+    for(int i = 0; i < size; i++) {
         fprintf(pl, "%s %d\n", memory[i].name, memory[i].score);
     }
     free(memory); 
     fclose(pl);
     return 1;     
 }
-bool add_player(struct player list[], int* size, const struct player player){
-    if ((*size) == 0) {
+bool add_player(struct player list[], int* size, const struct player player) {
+    if((*size) == 0) {
         list[0] = player;
         (*size)++;
         return 1;
     }
-    if ((*size) < 10) {
+    if((*size) < 10) {
         insort(list, size,player);
         return 1;
     }
     else {
-        if (list[(*size) - 1].score > player.score) {
+        if(list[(*size) - 1].score > player.score) {
             return 0;
         }
         (*size)--;

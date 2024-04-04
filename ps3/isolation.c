@@ -1,14 +1,14 @@
-#include<stdio.h>
-#include<stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
-void isol(){
+void isol() {
     
 
 
 
 }
 
-int main(){
+int main() {
     isol();
     return 0;
 }
