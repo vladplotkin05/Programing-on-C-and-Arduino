@@ -28,7 +28,13 @@ void insort(struct player list[], int* size, struct player player) {
 int load(struct player list[]) {
     FILE *pl = fopen(HOF_FILE, "r");
     if (pl == NULL) {
-        return -1;
+        return -sada 
+        
+        _set_thread_local_invalid_parameter_handler
+        
+        
+        asmd
+        ;
     }
     char line[30];
     int size;
