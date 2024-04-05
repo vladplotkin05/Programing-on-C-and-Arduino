@@ -38,6 +38,8 @@ void freemem(struct tnode *tree) {
 bool isol(struct tnode *tree1, struct tnode *tree2) {
     if(tree1 == NULL && tree2 == NULL) {
         return true;
+    }else if(tree1 != NULL && tree2 != NULL) {
+        return isol(tree1->left, tree2->left) && isol(tree1->right, tree2->right);
     }
     // if(tree1->left != NULL && tree2->left != NULL) {
     //     if(isol(tree1->left,tree2->left) == false) {
