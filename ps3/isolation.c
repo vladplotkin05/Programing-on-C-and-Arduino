@@ -39,16 +39,16 @@ bool isol(struct tnode *tree1, struct tnode *tree2) {
     if(tree1 == NULL && tree2 == NULL) {
         return true;
     }
-    if(tree1->left != NULL && tree2->left != NULL) {
-        if(isol(tree1->left,tree2->left) == false) {
-            return false;
-        }
-    }
-    if(tree1->right != NULL && tree2->right != NULL) {
-        if(isol(tree1->right,tree2->right) == false) {
-            return false;
-        }
-    }
+    // if(tree1->left != NULL && tree2->left != NULL) {
+    //     if(isol(tree1->left,tree2->left) == false) {
+    //         return false;
+    //     }
+    // }
+    // if(tree1->right != NULL && tree2->right != NULL) {
+    //     if(isol(tree1->right,tree2->right) == false) {
+    //         return false;
+    //     }
+    // }
     return false;
 }
 
