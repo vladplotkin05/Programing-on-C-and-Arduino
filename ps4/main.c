@@ -1,25 +1,38 @@
-#include <stdio.h>
-#include "todo.c"
-void print_task(struct task* task) {
-        if(print_task == NULL) {
-            printf("\n");
-            return;
-        }
-        else {
-            printf("%s\n", task->description);
-            printf("due: %s is active: %d\n", task->task->due_date, task->active);
-            printf("\n");
-        }
-}
 
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include"bmp.h"
+#include"transformations.h"
 
-int main() {
-    printf("Todolist\n");
-    struct task* task1("ist volit", "6.4.2024");
-    struct task* task2("doconcit PS3", "6.4.2024");
-    struct task* task3("zacat PS4", NULL);
-    printf(NULL);
-    printf(task1);
-    printf(task2);
-    printf(task3);
+int main(){
+    FILE *pl= fopen("assets/dora.bmp","rb");
+    struct bmp_image* state = read_bmp(pl);
+    fclose(pl));
+    struct bmp_image* flip = flip_vertically(state);
+   
+    FILE *vlad= fopen("assets/iasdai.bmp","wb");
+    write_bmp(vlad, flip);
+    fclose(vlad);
+    
+
+    
+    free_bmp_image(flipped_horizontal_image);
+   
+    struct bmp_image* flipped_vertical_image = rotate_right(original_image);
+    struct bmp_image* rotated_right_image = flip_vertically(original_image);
+    struct bmp_image* rotated_left_image = rotate_left(original_image);
+    struct bmp_image* scaled_image = scale(original_image, 2.0f); 
+    struct bmp_image* cropped_image = crop(original_image, 3, 4, 30, 51); 
+    struct bmp_image* extracted_image = extract(original_image, "red"); 
+    free_bmp_image(flipped_vertical_image);
+    free_bmp_image(rotated_right_image);
+    free_bmp_image(rotated_left_image);
+    free_bmp_image(scaled_image);
+    free_bmp_image(cropped_image);
+    free_bmp_image(extracted_image);
+
+    free_bmp_image(state);
+    return 0;
+
 }
