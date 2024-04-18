@@ -1,4 +1,4 @@
-#include<stdlib.h>
+#include <stdlib.h>
 #include "bmp.h"
 #include "transformations.h"
 
@@ -15,7 +15,7 @@ struct bmp_image *flip_horizontally(const struct bmp_image *image) {
     return NULL;
   }
 
-  flip->header = (struct bmp_image)malloc(sizeof(struct bmp_header));
+  flip->header = (struct bmp_image*)malloc(sizeof(struct bmp_header));
   copy_header(flip->header, image->header);
 
   struct pixel **strom = convert_data_to_grid(image);
