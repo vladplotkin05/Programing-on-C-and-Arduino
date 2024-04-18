@@ -8,7 +8,7 @@ int main(){
     FILE *pl= fopen("assets/dora.bmp","rb");
     struct bmp_image* state = read_bmp(pl);
     fclose(pl);
-    struct bmp_image* flip = flipped_horizontal_image(state);
+    struct bmp_image* flip = flipped_horizontally(state);
    
     FILE *vlad= fopen("assets/cj.bmp","wb");
     write_bmp(vlad, flip);
@@ -16,7 +16,7 @@ int main(){
     
 
     
-    free_bmp_image(flipped_horizontal_image);
+    free_bmp_image(flip);
    
     struct bmp_image* flipped_vertical_image = rotate_right(state);
     free_bmp_image(flipped_vertical_image);
