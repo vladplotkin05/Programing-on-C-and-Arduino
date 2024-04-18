@@ -1,78 +1,80 @@
 #include <stdlib.h>
+#include <string.h>
 #include "bmp.h"
 #include "transformations.h"
 
+struct pixel **convert_data_to_strom(const struct bmp_image *image);
+struct pixel *convert_strom_to_data(struct pixel **strom, uint32_t height, uint32_t width);
+void free_strom(struct pixel **strom, uint32_t height);
+
 struct bmp_image *flip_horizontally(const struct bmp_image *image) {
-  if (image == NULL) {
-    return NULL;
-  }
-  if (image->data == NULL || image->header == NULL) {
-    return NULL;
-  }
-
-  struct bmp_image *flip = (struct bmp_image*)malloc(sizeof(struct bmp_image));
-  if (flip == NULL) {
-    return NULL;
-  }
-
-  flip->header = (struct bmp_image*)malloc(sizeof(struct bmp_header));
-  copy_header(flip->header, image->header);
-
-  struct pixel **strom = convert_data_to_grid(image);
-  if (strom == NULL) {
-    free(flip);
-    return NULL;
-  }
-
-  for (int i = 0; i < image->header->height; i++) {
-    for (int j = 0; j < image->header->width / 2; j++) {
-      struct pixel temp = strom[i][j];
-      strom[i][j] = strom[i][image->header->width - 1 - j];
-      strom[i][image->header->width - 1 - j] = temp;
+    if (image == NULL || image->data == NULL || image->header == NULL) {
+        return NULL;
     }
-  }
 
-  flip->data = convert_strom_to_data(strom, image->header->height, image->header->width);
+    struct bmp_image *flip = (struct bmp_image *)malloc(sizeof(struct bmp_image));
+    if (flip == NULL) {
+        return NULL;
+    }
 
-  free_strom(strom, image->header->height);
+    flip->header = (struct bmp_header *)malloc(sizeof(struct bmp_header));
+    memcpy(flip->header, image->header, sizeof(struct bmp_header));
 
-  return flip;
+    struct pixel **strom = convert_data_to_strom(image);
+    if (strom == NULL) {
+        free(flip->header);
+        free(flip);
+        return NULL;
+    }
+
+    for (uint32_t i = 0; i < image->header->height; i++) {
+        for (uint32_t j = 0; j < image->header->width / 2; j++) {
+            struct pixel temp = strom[i][j];
+            strom[i][j] = strom[i][image->header->width - 1 - j];
+            strom[i][image->header->width - 1 - j] = temp;
+        }
+    }
+
+    flip->data = convert_strom_to_data(strom, image->header->height, image->header->width);
+
+    free_strom(strom, image->header->height);
+
+    return flip;
 }
+
 struct bmp_image *flip_vertically(const struct bmp_image *image) {
-  if (image == NULL) {
-    return NULL;
-  }
-  if (image->data == NULL || image->header == NULL) {
-    return NULL;
-  }
-
-  struct bmp_image *flip = (struct bmp_image*)malloc(sizeof(struct bmp_image));
-  if (flip == NULL) {
-    return NULL;
-  }
-
-  flip->header = (struct bmp_image*)malloc(sizeof(struct bmp_header));
-  copy_header(flip->header, image->header);
-
-  struct pixel **strom = convert_data_to_strom(image);
-  if (strom == NULL) {
-    free(flip);
-    return NULL;
-  }
-
-  for (int i = 0; i < image->header->height / 2; i++) {
-    for (int j = 0; j < image->header->width; j++) {
-      struct pixel temp = strom[image->header->height - 1 - i][j];
-      strom[image->header->height - 1 - i][j] = strom[i][j];
-      strom[i][j] = temp;
+    if (image == NULL || image->data == NULL || image->header == NULL) {
+        return NULL;
     }
-  }
 
-  flip->data = convert_strom_to_data(strom, image->header->height, image->header->width);
+    struct bmp_image *flip = (struct bmp_image *)malloc(sizeof(struct bmp_image));
+    if (flip == NULL) {
+        return NULL;
+    }
 
-  free_strom(strom, image->header->height);
+    flip->header = (struct bmp_header *)malloc(sizeof(struct bmp_header));
+    memcpy(flip->header, image->header, sizeof(struct bmp_header));
 
-  return flipped_image;
+    struct pixel **strom = convert_data_to_strom(image);
+    if (strom == NULL) {
+        free(flip->header);
+        free(flip);
+        return NULL;
+    }
+
+    for (uint32_t i = 0; i < image->header->height / 2; i++) {
+        for (uint32_t j = 0; j < image->header->width; j++) {
+            struct pixel temp = strom[image->header->height - 1 - i][j];
+            strom[image->header->height - 1 - i][j] = strom[i][j];
+            strom[i][j] = temp;
+        }
+    }
+
+    flip->data = convert_strom_to_data(strom, image->header->height, image->header->width);
+
+    free_strom(strom, image->header->height);
+
+    return flip;
 }
 struct bmp_image* rotate_right(const struct bmp_image* image);
 struct bmp_image* rotate_left(const struct bmp_image* image);
