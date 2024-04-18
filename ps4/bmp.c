@@ -46,26 +46,25 @@ struct pixel *read_data(FILE *stream, const struct bmp_header *header) {
 }
 struct bmp_image *read_bmp(FILE *stream) {
   if (stream == NULL) {
-    printf("Error: This is not a BMP file.\n");
+        fprintf(stderr,"Error: This is not a BMP file.\n");
     return NULL;
   }
 }
 struct bmp_image *result = (struct bmp_image*)malloc(sizeof(struct bmp_image)) {
   if (result == NULL) {
-    printf("Error: This is not a BMP file.\n");
     return NULL;
   }
 
   result->header = read_bmp_header(stream);
   if (result->header == NULL) {
-    printf("Error: This is not a BMP file.\n");
+    fprintf(stderr,"Error: This is not a BMP file.\n");
     free_bmp_image(result);
     return NULL;
   }
 
   result->data = read_data(stream, result->header);
   if (result->data == NULL) {
-    printf("Error: This is not a BMP file.\n");
+    fprintf(stderr, "Error: Corrupted BMP file.\n");
     free_bmp_image(result);
     return NULL;
   }
