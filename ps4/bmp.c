@@ -50,7 +50,7 @@ struct bmp_image *read_bmp(FILE *stream) {
     return NULL;
   }
 }
-struct bmp_image *result = (struct bmp_image*)malloc(sizeof(struct bmp_image)) {
+struct bmp_image *result = (struct bmp_image*)malloc(sizeof(struct bmp_image));
   if (result == NULL) {
     return NULL;
   }
