@@ -1,5 +1,5 @@
-#include<stdio.h>
-#include<stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "bmp.h"
 
 struct bmp_header *read_bmp_header(FILE *stream) {
