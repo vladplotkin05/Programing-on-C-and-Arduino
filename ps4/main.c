@@ -1,8 +1,8 @@
-#include<stdio.h>
-#include<stdlib.h>
-#include<string.h>
-#include"bmp.h"
-#include"transformations.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "bmp.h"
+#include "transformations.h"
 
 int main(){
     FILE *pl= fopen("assets/dora.bmp","rb");
@@ -10,7 +10,7 @@ int main(){
     fclose(pl);
     struct bmp_image* flip = flipped_horizontal_image(state);
    
-    FILE *vlad= fopen("assets/iasdai.bmp","wb");
+    FILE *vlad= fopen("assets/cj.bmp","wb");
     write_bmp(vlad, flip);
     fclose(vlad);
     
