@@ -22,7 +22,10 @@ struct bmp_header *read_bmp_header(FILE *stream) {
     return NULL;
 }
 struct pixel *read_data(FILE *stream, const struct bmp_header *header) {
-  if (header == NULL || stream == NULL) {
+  if (header == NULL) {
+    return NULL;
+  }
+  if (stream->NULL) {
     return NULL;
   }
   unsigned int padd = (4 - (header->width * sizeof(struct pixel)) % 4) % 4;
@@ -74,45 +77,6 @@ bool write_bmp(FILE* stream, const struct bmp_image* image) {
     }
     return true;
 
-}
-struct bmp_header *read_bmp_header(FILE *stream) {
-  if (stream != NULL) {
-    fseek(stream, 0, SEEK_SET);
-    struct bmp_header *result = (struct bmp_header*)malloc( sizeof(struct bmp_header));
-    if (result == NULL) {
-      return NULL;
-    }
-
-    fread(result, sizeof(struct bmp_header), 1, stream);
-
-    if (result->type != 19778) {
-      free(result);
-      return NULL;
-    }
-
-    return result;
-  } else
-    return NULL;
-}
-struct pixel *read_data(FILE *stream, const struct bmp_header *header) {
-  if (header == NULL || stream == NULL) {
-    return NULL;
-  }
-  unsigned int padding = (4 - (header->width * sizeof(struct pixel)) % 4) % 4;
-  int width = header->width;
-  int height = header->height;
-  struct pixel *arr = (struct pixel*)malloc(width * height* sizeof(struct pixel));
-  if (arr == NULL) {
-    return NULL;
-  }
-
-  fseek(stream, header->offset, SEEK_SET);
-  for (unsigned int i = 0; i < height; i++) {
-    fread(&arr[width * i], sizeof(struct pixel), width, stream);
-    fseek(stream, padding, SEEK_CUR);
-  }
-
-  return arr;
 }
 void free_bmp_image(struct bmp_image* image) {
     if(image == NULL) {

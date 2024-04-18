@@ -20,16 +20,16 @@ int main(){
     free_bmp_image(flipped_horizontal_image);
    
     struct bmp_image* flipped_vertical_image = rotate_right(original_image);
-    struct bmp_image* rotated_right_image = flip_vertically(original_image);
-    struct bmp_image* rotated_left_image = rotate_left(original_image);
-    struct bmp_image* scaled_image = scale(original_image, 2.0f); 
-    struct bmp_image* cropped_image = crop(original_image, 3, 4, 30, 51); 
-    struct bmp_image* extracted_image = extract(original_image, "red"); 
     free_bmp_image(flipped_vertical_image);
+    struct bmp_image* rotated_right_image = flip_vertically(original_image);
     free_bmp_image(rotated_right_image);
+    struct bmp_image* rotated_left_image = rotate_left(original_image);
     free_bmp_image(rotated_left_image);
-    free_bmp_image(scaled_image);
+    struct bmp_image* cropped_image = crop(original_image, 3, 4, 30, 51); 
     free_bmp_image(cropped_image);
+    struct bmp_image* scaled_image = scale(original_image, 5.0f); 
+    free_bmp_image(scaled_image);
+    struct bmp_image* extracted_image = extract(original_image, "red"); 
     free_bmp_image(extracted_image);
 
     free_bmp_image(state);
