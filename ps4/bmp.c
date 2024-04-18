@@ -21,36 +21,37 @@ struct bmp_header *read_bmp_header(FILE *stream) {
   } else
     return NULL;
 }
+
 struct pixel *read_data(FILE *stream, const struct bmp_header *header) {
-  if (header == NULL) {
+  if (header == NULL || stream == NULL) {
     return NULL;
   }
-  if (stream->NULL) {
-    return NULL;
-  }
-  unsigned int padd = (4 - (header->width * sizeof(struct pixel)) % 4) % 4;
-  int width = header->width;
-  int height = header->height;
-  struct pixel *arr = (struct pixel*)malloc(width * height* sizeof(struct pixel));
+  
+  uint32_t width = header->width;
+  uint32_t height = header->height;
+  unsigned int padd = (4 - (width * sizeof(struct pixel)) % 4) % 4;
+
+  struct pixel *arr = (struct pixel*)malloc(width * height * sizeof(struct pixel));
   if (arr == NULL) {
     return NULL;
   }
 
   fseek(stream, header->offset, SEEK_SET);
-  for (unsigned int i = 0; i < height; i++) {
+  for (uint32_t i = 0; i < height; i++) {
     fread(&arr[width * i], sizeof(struct pixel), width, stream);
     fseek(stream, padd, SEEK_CUR);
   }
 
   return arr;
 }
+
 struct bmp_image *read_bmp(FILE *stream) {
   if (stream == NULL) {
-        fprintf(stderr,"Error: This is not a BMP file.\n");
+    fprintf(stderr,"Error: This is not a BMP file.\n");
     return NULL;
   }
-}
-struct bmp_image *result = (struct bmp_image*)malloc(sizeof(struct bmp_image));
+
+  struct bmp_image *result = (struct bmp_image*)malloc(sizeof(struct bmp_image));
   if (result == NULL) {
     return NULL;
   }
@@ -70,13 +71,15 @@ struct bmp_image *result = (struct bmp_image*)malloc(sizeof(struct bmp_image));
   }
   return result; 
 }
+
 bool write_bmp(FILE* stream, const struct bmp_image* image) {
-    if(stream == NULL) {
+    if(stream == NULL || image == NULL) {
         return false;
     }
+    // Implement write_bmp function
     return true;
-
 }
+
 void free_bmp_image(struct bmp_image* image) {
     if(image == NULL) {
         return;
