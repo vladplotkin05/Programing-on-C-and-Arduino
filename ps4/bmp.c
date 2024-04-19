@@ -73,10 +73,15 @@ struct bmp_image *read_bmp(FILE *stream) {
 }
 
 bool write_bmp(FILE* stream, const struct bmp_image* image) {
-    if(stream == NULL || image == NULL) {
+    if (stream == NULL || image == NULL || image->data == NULL || image->header == NULL) {
         return false;
     }
-    // Implement write_bmp function
+    fseek(stream,0,SEEK_SET);
+    fwrite(image->header, sizeof(struct bmp_header), 1, stream);
+    fseek(stream,image->header->offset,SEEK_SET);
+    for (unsigned int i = 0; i < image->header->height*image->header->width; i++) {
+        fwrite(&image->data[i], sizeof(struct pixel), 1, stream);
+    }
     return true;
 }
 
