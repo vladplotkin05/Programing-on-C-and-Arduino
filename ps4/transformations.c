@@ -1,12 +1,65 @@
 #include <stdlib.h>
 #include <string.h>
 #include "bmp.h"
-#include "transformations.h"
 
-struct pixel **convert_data_to_strom(const struct bmp_image *image);
-struct pixel *convert_strom_to_data(struct pixel **strom, uint32_t height, uint32_t width);
-void free_strom(struct pixel **strom, uint32_t height);
+// struct pixel **convert_data_to_strom(const struct bmp_image *image);
+// struct pixel *convert_strom_to_data(struct pixel **strom, unsigned int height, unsigned int width);
+// void free_strom(struct pixel **strom, uint32_t height);
+struct pixel **convert_data_to_strom(const struct bmp_image *image) {
+  struct pixel **arr =
+      calloc(image->header->height, sizeof(struct pixel *));
+  if (arr == NULL) {
+    return NULL;
+  }
+  int count = 0;
+  for (int i = 0; i < image->header->height; i++) {
+    arr[i] = calloc(image->header->width, sizeof(struct pixel));
+    if (arr[i] == NULL) {
+      for (int j = 0; j < i; j++) {
+        free(arr[j]);
+      }
+      free(arr);
+      return NULL;
+    }
 
+    for (int j = 0; j < image->header->width; j++) {
+      arr[i][j] = image->data[count];
+      count++;
+    }
+  }
+
+  return arr;
+}
+
+void free_strom(struct pixel **strom, unsigned int height) {
+  for (int i = 0; i < height; i++) {
+    if (strom[i] != NULL) {
+      free(strom[i]);
+      strom[i] = NULL;
+    }
+  }
+  if (strom != NULL) {
+    free(strom);
+  }
+}
+
+struct pixel *convert_strom_to_data(struct pixel **strom, unsigned int height, unsigned int width) {
+  struct pixel *arr =
+      (struct pixel *)malloc(height * width * sizeof(struct pixel));
+  if (arr == NULL) {
+    return NULL;
+  }
+
+  int count = 0;
+  for (int i = 0; i < height; i++) {
+    for (int j = 0; j < width; j++) {
+      arr[count] = strom[i][j];
+      count++;
+    }
+  }
+
+  return arr;
+}
 struct bmp_image *flip_horizontally(const struct bmp_image *image) {
     if (image == NULL || image->data == NULL || image->header == NULL) {
         return NULL;
@@ -76,10 +129,10 @@ struct bmp_image *flip_vertically(const struct bmp_image *image) {
 
     return flip;
 }
-struct bmp_image* rotate_right(const struct bmp_image* image);
-struct bmp_image* rotate_left(const struct bmp_image* image);
-struct bmp_image* scale(const struct bmp_image* image, float factor);
-struct bmp_image* crop(const struct bmp_image* image, const uint32_t start_y, const uint32_t start_x, const uint32_t height, const uint32_t width);
-struct bmp_image* extract(const struct bmp_image* image, const char* colors_to_keep);
+// struct bmp_image* rotate_right(const struct bmp_image* image);
+// struct bmp_image* rotate_left(const struct bmp_image* image);
+// struct bmp_image* scale(const struct bmp_image* image, float factor);
+// struct bmp_image* crop(const struct bmp_image* image, const uint32_t start_y, const uint32_t start_x, const uint32_t height, const uint32_t width);
+// struct bmp_image* extract(const struct bmp_image* image, const char* colors_to_keep);
 
 
