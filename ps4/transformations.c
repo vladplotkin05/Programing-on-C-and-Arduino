@@ -134,5 +134,79 @@ struct bmp_image *flip_vertically(const struct bmp_image *image) {
 // struct bmp_image* scale(const struct bmp_image* image, float factor);
 // struct bmp_image* crop(const struct bmp_image* image, const uint32_t start_y, const uint32_t start_x, const uint32_t height, const uint32_t width);
 // struct bmp_image* extract(const struct bmp_image* image, const char* colors_to_keep);
+struct bmp_image *extract(const struct bmp_image *image, const char *colors_to_keep) {
+    if (image == NULL) {
+        return NULL;
+    }
+    if (image->data == NULL) {
+        return NULL;
+    }
+    if (image->header == NULL) {
+        return NULL;
+    }
+    if (colors_to_keep == NULL) {
+        return NULL;
+    }
+
+    for (size_t i = 0; i < strlen(colors_to_keep); i++) {
+        if (colors_to_keep[i] != 'r' && colors_to_keep[i] != 'g' && colors_to_keep[i] != 'b') {
+            return NULL; 
+        }
+    }
+
+    struct bmp_image *extracted_image = (struct bmp_image *)malloc(sizeof(struct bmp_image));
+    if (extracted_image == NULL) {
+        return NULL;
+    }
+
+    extracted_image->header = (struct bmp_header *)malloc(sizeof(struct bmp_header));
+    if (extracted_image->header == NULL) {
+        free(extracted_image);
+        return NULL;
+    }
+
+    memcpy(extracted_image->header, image->header, sizeof(struct bmp_header));
+
+    struct pixel **strom = convert_data_to_strom(image);
+    if (strom == NULL) {
+        free(extracted_image->header);
+        free(extracted_image);
+        return NULL;
+    }
+    int r = 0;
+    int g = 0;
+    int b = 0;
+    for (int i = 0; i < strlen(colors_to_keep); i++) {
+        if (colors_to_keep[i] == 'r') {
+          r = 1;
+        }
+        if (colors_to_keep[i] == 'g') {
+          g = 1;
+        }
+        if (colors_to_keep[i] == 'b') {
+          b = 1;
+        }
+    }
+
+    for (unsigned int i = 0; i < image->header->height; i++) {
+        for (unsigned int j = 0; j < image->header->width; j++) {
+            if (r == 0) {
+                strom[i][j].red = 0;
+            }
+            if (g == 0) {
+                strom[i][j].green = 0;
+            }
+            if (b == 0) {
+                strom[i][j].blue = 0;
+            }
+        }
+    }
+
+    extracted_image->data = convert_strom_to_data(strom, image->header->height, image->header->width);
+
+    free_strom(strom, image->header->height);
+
+    return extracted_image;
+}
 
 
