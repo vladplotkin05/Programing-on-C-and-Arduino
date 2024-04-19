@@ -8,8 +8,8 @@ all:$(OUTPUT)
 
 
 $(OUTPUT): main.o transformations.o bmp.o
-  cppcheck --enable=unusedFunction --error-exitcode=1 $(SOURCES)
-	$(CC) $(CFLAGS) $^ $(LDLIBS) -o $@
+	    cppcheck --enable=unusedFunction --error-exitcode=1 $(SOURCES)
+	    $(CC) $(CFLAGS) $^ $(LDLIBS) -o $@
 
 main.o: main.c
 	$(CC) $(CFLAGS) -c $< $(LDLIBS) -o $@
@@ -22,3 +22,5 @@ bmp.o: bmp.c
 
 clean:
 	rm -rf *.o $(OUTPUT)
+
+
