@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
 #include "bmp.h"
 
 // struct pixel **convert_data_to_strom(const struct bmp_image *image);
@@ -80,8 +81,8 @@ struct bmp_image *flip_horizontally(const struct bmp_image *image) {
         return NULL;
     }
 
-    for (uint32_t i = 0; i < image->header->height; i++) {
-        for (uint32_t j = 0; j < image->header->width / 2; j++) {
+    for (unsigned int i = 0; i < image->header->height; i++) {
+        for (unsigned int j = 0; j < image->header->width / 2; j++) {
             struct pixel temp = strom[i][j];
             strom[i][j] = strom[i][image->header->width - 1 - j];
             strom[i][image->header->width - 1 - j] = temp;
@@ -115,8 +116,8 @@ struct bmp_image *flip_vertically(const struct bmp_image *image) {
         return NULL;
     }
 
-    for (uint32_t i = 0; i < image->header->height / 2; i++) {
-        for (uint32_t j = 0; j < image->header->width; j++) {
+    for (unsigned int i = 0; i < image->header->height / 2; i++) {
+        for (unsigned int j = 0; j < image->header->width; j++) {
             struct pixel temp = strom[image->header->height - 1 - i][j];
             strom[image->header->height - 1 - i][j] = strom[i][j];
             strom[i][j] = temp;
@@ -129,9 +130,141 @@ struct bmp_image *flip_vertically(const struct bmp_image *image) {
 
     return flip;
 }
-// struct bmp_image* rotate_right(const struct bmp_image* image);
-// struct bmp_image* rotate_left(const struct bmp_image* image);
-// struct bmp_image* scale(const struct bmp_image* image, float factor);
+
+struct bmp_image* rotate_right(const struct bmp_image* image) {
+    if (image == NULL || image->data == NULL || image->header == NULL) {
+        return NULL;
+    }
+
+    struct bmp_image* memory = (struct bmp_image*) malloc(sizeof(struct bmp_image));
+    if (memory == NULL) {
+      return NULL;
+    }
+
+    memory->header = (struct bmp_header *)malloc(sizeof(struct bmp_header));
+    memcpy(memory->header, image->header, sizeof(struct bmp_header));
+    memory->header->width = image->header->height;
+    memory->header->height = image->header->width;
+
+    unsigned int pad = (4 - (sizeof(struct pixel) * memory->header->height) %4) %4;
+    memory->header->image_size = 3 * memory->header->width * memory->header->height + memory->header->width + pad;
+    memory->header->size = sizeof(struct bmp_header) + memory->header->image_size;
+    struct pixel **strom = convert_data_to_strom(image);
+    struct pixel **strom1 = calloc(image->header->width, sizeof(struct pixel *));
+    for (int i = 0; i < image->header->width; i++) {
+      strom1[i] = calloc(image->header->height, sizeof(struct pixel));
+    }
+
+   for (int i = 0; i < image->header->height; i++) {
+        for (int j = 0; j < image->header->width; j++) {
+              strom1[image->header->width - 1 - j][i] = strom[i][j];
+        }
+    }
+
+    memory->data = convert_strom_to_data(strom1, memory->header->height, memory->header->width);
+
+    free_strom(strom, image->header->height);
+    free_strom(strom1, image->header->width);
+    return memory;
+}
+
+struct bmp_image* rotate_left(const struct bmp_image* image) {
+    if (image == NULL || image->data == NULL || image->header == NULL) {
+        return NULL;
+    }
+
+    struct bmp_image* memory = (struct bmp_image*) malloc(sizeof(struct bmp_image));
+    if (memory == NULL) {
+      return NULL;
+    }
+
+    memory->header = (struct bmp_header *)malloc(sizeof(struct bmp_header));
+    memcpy(memory->header, image->header, sizeof(struct bmp_header));
+    memory->header->width = image->header->height;
+    memory->header->height = image->header->width;
+
+    unsigned int pad = (4 - (sizeof(struct pixel) * memory->header->height) %4) %4;
+    memory->header->image_size = 3 * memory->header->width * memory->header->height + memory->header->width + pad;
+    memory->header->size = sizeof(struct bmp_header) + memory->header->image_size;
+    struct pixel **strom = convert_data_to_strom(image);
+    struct pixel **strom1 = calloc(image->header->width, sizeof(struct pixel *));
+    for (int i = 0; i < image->header->width; i++) {
+      strom1[i] = calloc(image->header->height, sizeof(struct pixel));
+    }
+
+   int new_width = memory->header->width;
+   for (int i = 0; i < image->header->height; i++) {
+        for (int j = 0; j < image->header->width; j++) {
+              strom1[j][new_width - 1] = strom[i][j];
+        }
+        new_width--;
+    }
+
+    memory->data = convert_strom_to_data(strom1, memory->header->height, memory->header->width);
+
+    free_strom(strom, image->header->height);
+    free_strom(strom1, image->header->width);
+    return memory;
+}
+
+struct bmp_image *scale(const struct bmp_image *image, float factor) {
+    if (image == NULL || image->data == NULL || image->header == NULL || factor <= 0) {
+        return NULL;
+    }
+
+    unsigned int new_width = round(image->header->width * factor);
+    unsigned int new_height = round(image->header->height * factor);
+    struct pixel **new_data = (struct pixel **)malloc(new_height * sizeof(struct pixel *));
+    if (new_data == NULL) {
+        return NULL; 
+    }
+    for (unsigned int i = 0; i < new_height; i++) {
+        new_data[i] = (struct pixel *)malloc(new_width * sizeof(struct pixel));
+        if (new_data[i] == NULL) {
+            for (unsigned int j = 0; j < i; j++) {
+                free(new_data[j]);
+            }
+            free(new_data);
+            return NULL; 
+        }
+    }
+    int index = 0;
+    for (unsigned int y = 0; y < new_height; y++) {
+        for (unsigned int x = 0; x < new_width; x++) {
+            new_data[y][x] = image->data[index];
+            index++;
+        }
+    }
+
+    struct bmp_image *scaled_image = (struct bmp_image *)malloc(sizeof(struct bmp_image));
+    if (scaled_image == NULL) {
+        for (unsigned int i = 0; i < new_height; i++) {
+            free(new_data[i]);
+        }
+        free(new_data);
+        return NULL;
+    }
+
+    scaled_image->header = (struct bmp_header *)malloc(sizeof(struct bmp_header));
+    if (scaled_image->header == NULL) {
+        for (unsigned int i = 0; i < new_height; i++) {
+            free(new_data[i]);
+        }
+        free(new_data);
+        free(scaled_image);
+        return NULL;
+    }
+    memcpy(scaled_image->header, image->header, sizeof(struct bmp_header));
+
+    scaled_image->header->width = new_width;
+    scaled_image->header->height = new_height;
+
+    scaled_image->data = convert_strom_to_data(new_data, new_height, new_width);
+
+    return scaled_image;
+}
+
+
 // struct bmp_image* crop(const struct bmp_image* image, const uint32_t start_y, const uint32_t start_x, const uint32_t height, const uint32_t width);
 // struct bmp_image* extract(const struct bmp_image* image, const char* colors_to_keep);
 struct bmp_image *extract(const struct bmp_image *image, const char *colors_to_keep) {
