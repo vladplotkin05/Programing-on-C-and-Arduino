@@ -147,7 +147,7 @@ struct bmp_image* rotate_right(const struct bmp_image* image) {
     memory->header->height = image->header->width;
 
     unsigned int pad = (4 - (sizeof(struct pixel) * memory->header->height) %4) %4;
-    memory->header->image_size = 3 * memory->header->width * memory->header->height + memory->header->height + pad;
+    memory->header->image_size = 3 * memory->header->width * memory->header->height + memory->header->height * pad;
     memory->header->size = sizeof(struct bmp_header) + memory->header->image_size;
     struct pixel **strom = convert_data_to_strom(image);
     struct pixel **strom1 = calloc(image->header->width, sizeof(struct pixel *));
@@ -184,7 +184,7 @@ struct bmp_image* rotate_left(const struct bmp_image* image) {
     memory->header->height = image->header->width;
 
     unsigned int pad = (4 - (sizeof(struct pixel) * memory->header->height) %4) %4;
-    memory->header->image_size = 3 * memory->header->width * memory->header->height + memory->header->height + pad;
+    memory->header->image_size = 3 * memory->header->width * memory->header->height + memory->header->height * pad;
     memory->header->size = sizeof(struct bmp_header) + memory->header->image_size;
     struct pixel **strom = convert_data_to_strom(image);
     struct pixel **strom1 = calloc(image->header->width, sizeof(struct pixel *));
