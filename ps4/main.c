@@ -20,8 +20,8 @@ int main(){
     free_bmp_image(rotated_right_image);
     struct bmp_image* rotated_left_image = rotate_left(state);
     free_bmp_image(rotated_left_image);
-    // struct bmp_image* cropped_image = crop(state, 3, 4, 30, 51); 
-    // free_bmp_image(cropped_image);
+    struct bmp_image* cropped_image = crop(state, 3, 4, 30, 51); 
+    free_bmp_image(cropped_image);
     struct bmp_image* scaled_image = scale(state, 5.0f); 
     free_bmp_image(scaled_image);
     struct bmp_image* extracted_image = extract(state, "rgb"); 
