@@ -274,12 +274,12 @@ struct bmp_image* crop(const struct bmp_image* image, const uint32_t start_y, co
         start_y + height > image->header->height || height <= 0 || width <= 0 || start_x + width > image->header->width) {
         return NULL;
     }
-    struct bmp_image* cropped_image = (struct bmp_image*)malloc(sizeof(struct bmp_image));
-    if (cropped_image == NULL) {
-        return NULL;
-    }
+    // struct bmp_image* cropped_image = (struct bmp_image*)malloc(sizeof(struct bmp_image));
+    // if (cropped_image == NULL) {
+    //     return NULL;
+    // }
 
-    return cropped_image;
+    // return cropped_image;
 
 }
 struct bmp_image *extract(const struct bmp_image *image, const char *colors_to_keep) {
