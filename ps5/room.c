@@ -1,3 +1,5 @@
+#include "room.h"
+#include <stdio.h>
 struct room* create_room(char *name, char *description);
 struct room* destroy_room(struct room* room);
 void set_exits_from_room(struct room *room, struct room *north, struct room *south, struct room *east, struct room *west);

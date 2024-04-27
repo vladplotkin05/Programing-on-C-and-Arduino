@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "item.h"
-
+#include <string.h>
 
 
 struct item* create_item(char* name, char* description, unsigned int properties) {
@@ -16,8 +16,15 @@ struct item* create_item(char* name, char* description, unsigned int properties)
 
     new->name = (char*)malloc(strlen(name) + 1);
     new->description = (char*)malloc(strlen(description) + 1);
+    if (new->name == NULL || new->description == NULL) {
+        free(new->name);
+        free(new->description);
+        free(new);
+        
+        return NULL;
+    }
 
-    new->description = properties;
+    new->properties = properties;
 
     return new;
 }
