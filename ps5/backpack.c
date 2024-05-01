@@ -10,7 +10,7 @@ struct backpack* destroy_backpack(struct backpack* backpack) {
     }
 
     if (backpack->items != NULL) {
-        destroy_containers(items);
+        destroy_containers(backpack->items);
     }
     
     free(backpack);
