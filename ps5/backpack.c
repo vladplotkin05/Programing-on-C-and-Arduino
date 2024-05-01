@@ -1,8 +1,22 @@
 #include <stdbool.h>
 #include "backpack.h"
+#include <stdio.h>
+#include <stdlib.h>
 
 struct backpack* create_backpack(const int capacity);
-struct backpack* destroy_backpack(struct backpack* backpack);
+struct backpack* destroy_backpack(struct backpack* backpack) {
+    if (backpack == NULL) {
+        return NULL;
+    }
+
+    if (backpack->items != NULL) {
+        destroy_containers(items);
+    }
+    
+    free(backpack);
+
+    return NULL;
+}
 
 
 bool add_item_to_backpack(struct backpack* backpack, struct item* item);
