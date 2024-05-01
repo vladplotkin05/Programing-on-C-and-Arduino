@@ -42,7 +42,7 @@ struct item* key = create_item("ZLATY KLUC",
     struct container *world = create_world();
     world = destroy_world(world);
 
-    struct container *new_container = (struct container)*malloc(sizeof(struct container));
+    struct container *new_container = (struct container*)malloc(sizeof(struct container));
     new_container = destroy_containers(new_container);
     return 0;
 }
