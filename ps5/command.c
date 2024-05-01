@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stddef.h>
 #include "command.h"
+#include <stdlib.h>
 
 struct command* create_command(char* name, char* description, char* pattern, size_t nmatch) ;
 

@@ -1,5 +1,6 @@
 #include "world.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 struct container* create_world();
 struct container* add_room_to_world(struct container* world, struct room* room);
