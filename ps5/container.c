@@ -3,7 +3,47 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct container* create_container(struct container* first, enum container_type type, void* entry);
+struct container* create_container(struct container* first, enum container_type type, void* entry) {
+    if (entry == NULL) {
+        return NULL;
+    }
+
+    if (first != NULL && first->type != type) {
+        return NULL;
+    }
+
+    struct container* memory = (struct container*)malloc(sizeof(struct container));
+    if (memory == NULL) {
+        return NULL;
+    }
+
+    memory->type = type;
+    if (type == ROOM) {
+        memory->room = (struct room*)entry;
+    } else if (type == ITEM) {
+        memory->item = (struct item*)entry;
+    } else if (type == COMMAND) {
+        memory->command = (struct command*)entry;
+    } else if (type == TEXT) {
+        memory->text = (char*)entry;
+    } else {
+        free(memory);
+        return NULL;
+    }
+    memory->next = NULL;
+
+    if (first == NULL) {
+        return memory;
+    }
+
+    struct container* current = first;
+    while (current->next != NULL) {
+        current = current->next;
+    }
+    current->next = memory;
+
+    return first;
+}
 
 
 struct container* destroy_containers(struct container* first) {

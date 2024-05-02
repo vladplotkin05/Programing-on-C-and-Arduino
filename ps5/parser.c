@@ -2,7 +2,18 @@
 #include <stdlib.h>
 #include "parser.h"
 
-struct parser* create_parser();
+struct parser* create_parser() {
+    struct parser* memory = (struct parser*)malloc(sizeof(struct parser));
+    if (memory == NULL) {
+        return NULL;
+    }
+    
+    memory->history = NULL;
+    memory->commands = NULL;
+    
+    return memory;
+}
+
 struct parser* destroy_parser(struct parser* parser) {
     if (parser == NULL) {
         return NULL;

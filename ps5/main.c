@@ -15,19 +15,19 @@ struct item* key = create_item("ZLATY KLUC",
     MOVABLE | USABLE );
     key = destroy_item(key);
 
-    struct item *new_item=create_item("PLOTKIN", " VLAD", 5);
-    struct backpack *new_backpack=create_backpack(3);
-    destroy_backpack(new_backpack);
-    destroy_item(new_item);
+    struct item *item = create_item("PLOTKIN", " VLAD", 5);
+    struct backpack *backpack = create_backpack(3);
+    destroy_backpack(backpack);
+    destroy_item(item);
 
     struct command* help = create_command("POMOC", "Zobrazi zoznam vsetkych prikazov", "(POMOC)", 1);
     help = destroy_command(help);
     
-    struct game *new_game = create_game();
-    new_game = destroy_game(new_game);
+    struct game *game = create_game();
+    game = destroy_game(game);
 
-    struct parser* new_parser = create_parser();
-    new_parser = destroy_parser(new_parser);
+    struct parser* parser = create_parser();
+    parser = destroy_parser(parser);
 
     struct room* home = create_room("start", "Nachadzas sa v chyzi svarneho suhaja. Na vychode sa nachadzaju dvere veduce z chyze von.");
     struct room* garden = create_room("garden", "Stojis pred chyzou a rozoznavas zahradku, ktora je znacne neudrziavana. este ze husty lesik na severe v porovnani so zahradkou nicim nevynika.");
@@ -42,7 +42,8 @@ struct item* key = create_item("ZLATY KLUC",
     struct container *world = create_world();
     world = destroy_world(world);
 
-    struct container *new_container = (struct container*)malloc(sizeof(struct container));
-    new_container = destroy_containers(new_container);
+    struct room* example_room = create_room("Example Room", "This is an example room.");
+    struct container *container = create_container(NULL, ROOM, example_room);
+    container = destroy_containers(container);
     return 0;
 }

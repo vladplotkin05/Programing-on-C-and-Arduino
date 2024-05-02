@@ -3,7 +3,33 @@
 #include "game.h"
 
 void play_game(struct game* game);
-struct game* create_game();
+
+struct game* create_game() {
+    struct game* memory = (struct game*)malloc(sizeof(struct game));
+    if (memory == NULL) {
+        return NULL;
+    }
+    
+    memory->parser = create_parser();
+    if (memory->parser == NULL) {
+        free(memory);
+        return NULL;
+    }
+    
+    memory->state = PLAYING;
+    memory->world = NULL;
+    memory->current_room = NULL;
+    
+    memory->backpack = create_backpack(10);
+    if (memory->backpack == NULL) {
+        destroy_parser(memory->parser);
+        free(memory);
+        return NULL;
+    }
+    
+    return memory;
+}
+
 struct game* destroy_game(struct game* game) {
     if (game != NULL) {
         if ( game->parser != NULL) {
