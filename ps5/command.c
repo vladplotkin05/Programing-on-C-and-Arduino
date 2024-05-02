@@ -5,7 +5,7 @@
 #include <string.h>
 
 struct command* create_command(char* name, char* description, char* pattern, size_t nmatch) {
-    if (name == NULL || description == NULL || strlen(name) < 1 || strlen(description) < 1) {
+    if (name == NULL || description == NULL || strlen(name) < 1 || strlen(description) < 1 || pattern == NULL || strlen(pattern) < 1) {
         return NULL;
     }
 

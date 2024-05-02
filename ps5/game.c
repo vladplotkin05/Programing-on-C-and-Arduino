@@ -7,29 +7,29 @@
 void play_game(struct game* game);
 struct game* create_game() {
     
-    struct game* memory = (struct game*)malloc(sizeof(struct game));
-    if (memory == NULL) {
+    struct game* memory1 = (struct game*)malloc(sizeof(struct game));
+    if (memory1 == NULL) {
         return NULL;
     }
     
-    memory->parser = create_parser();
-    if (memory->parser == NULL) {
-        free(memory);
+    memory1->parser = create_parser();
+    if (memory1->parser == NULL) {
+        free(memory1);
         return NULL;
     }
     
-    memory->state = PLAYING;
-    memory->world = create_world();
-    memory->current_room = NULL;
+    memory1->state = PLAYING;
+    memory1->world = create_world();
+    memory1->current_room = NULL;
     
-    memory->backpack = create_backpack(10);
-    if (memory->backpack == NULL) {
-        destroy_parser(memory->parser);
-        free(memory);
+    memory1->backpack = create_backpack(10);
+    if (memory1->backpack == NULL) {
+        destroy_parser(memory1->parser);
+        free(memory1);
         return NULL;
     }
     
-    return memory;
+    return memory1;
 }
 
 struct game* destroy_game(struct game* game) {

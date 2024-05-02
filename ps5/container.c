@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 #include "container.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -13,37 +12,37 @@ struct container* create_container(struct container* first, enum container_type 
         return NULL;
     }
 
-    struct container* memory = (struct container*)malloc(sizeof(struct container));
-    if (memory == NULL) {
+    struct container* memory2 = (struct container*)malloc(sizeof(struct container));
+    if (memory2 == NULL) {
         return NULL;
     }
 
-    memory->type = type;
+    memory2->type = type;
     if (type == ROOM) {
-        memory->room = (struct room*)entry;
+        memory2->room = (struct room*)entry;
     } else if (type == ITEM) {
-        memory->item = (struct item*)entry;
+        memory2->item = (struct item*)entry;
     } else if (type == COMMAND) {
-        memory->command = (struct command*)entry;
+        memory2->command = (struct command*)entry;
     } else if (type == TEXT) {
-        memory->text = (char*)entry;
+        memory2->text = (char*)entry;
     } else {
-        free(memory);
+        free(memory2);
         return NULL;
     }
-    memory->next = NULL;
+    memory2->next = NULL;
 
     if (first == NULL) {
-        return memory;
+        return memory2;
     }
 
-    struct container* current = first;
-    while (current->next != NULL) {
-        current = current->next;
+    struct container* current1 = first;
+    while (current1->next != NULL) {
+        current1 = current1->next;
     }
-    current->next = memory;
+    current1->next = memory2;
 
-    return first;
+    return memory2;
 }
 
 
@@ -77,83 +76,3 @@ struct container* destroy_containers(struct container* first) {
 void* get_from_container_by_name(struct container *first, const char *name);
 
 struct container* remove_container(struct container *first, void *entry);
-=======
-#include "container.h"
-#include <stddef.h>
-#include <stdio.h>
-#include <stdlib.h>
-
-struct container* create_container(struct container* first, enum container_type type, void* entry) {
-    if (entry == NULL) {
-        return NULL;
-    }
-
-    if (first != NULL && first->type != type) {
-        return NULL;
-    }
-
-    struct container* memory = (struct container*)malloc(sizeof(struct container));
-    if (memory == NULL) {
-        return NULL;
-    }
-
-    memory->type = type;
-    if (type == ROOM) {
-        memory->room = (struct room*)entry;
-    } else if (type == ITEM) {
-        memory->item = (struct item*)entry;
-    } else if (type == COMMAND) {
-        memory->command = (struct command*)entry;
-    } else if (type == TEXT) {
-        memory->text = (char*)entry;
-    } else {
-        free(memory);
-        return NULL;
-    }
-    memory->next = NULL;
-
-    if (first == NULL) {
-        return memory;
-    }
-
-    struct container* current = first;
-    while (current->next != NULL) {
-        current = current->next;
-    }
-    current->next = memory;
-
-    return first;
-}
-
-
-struct container* destroy_containers(struct container* first) {
-    if (first == NULL) {
-        return NULL;
-    }
-    if (first->next != NULL) {
-        destroy_containers(first->next);
-    }
-    if (first->type == ROOM) {
-        destroy_room(first->room);
-        free(first);
-        return NULL;
-    }
-    if (first->type == ITEM) {
-        destroy_item(first->item);
-        free(first);
-        return NULL;
-    }
-    if (first->type == COMMAND) {
-        destroy_command(first->command);
-        free(first);
-        return NULL;
-    }    
-    free(first);
-
-    return NULL;
-}
-
-void* get_from_container_by_name(struct container *first, const char *name);
-
-struct container* remove_container(struct container *first, void *entry);
->>>>>>> 1a4cdbe155972b25d1f72fc895034cecadcba4b5

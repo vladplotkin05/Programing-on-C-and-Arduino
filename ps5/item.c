@@ -12,27 +12,27 @@ struct item* create_item(char* name, char* description, unsigned int properties)
         return NULL;
     }
 
-    struct item* new = (struct item*)malloc(sizeof(struct item));
-    if (new == NULL) {
+    struct item* new1 = (struct item*)malloc(sizeof(struct item));
+    if (new1 == NULL) {
         return NULL;
     }
 
-    new->name = (char*)malloc(strlen(name) + 1);
-    new->description = (char*)malloc(strlen(description) + 1);
-    if (new->name == NULL || new->description == NULL) {
-        free(new->name);
-        free(new->description);
-        free(new);
+    new1->name = (char*)malloc(strlen(name) + 1);
+    new1->description = (char*)malloc(strlen(description) + 1);
+    if (new1->name == NULL || new1->description == NULL) {
+        free(new1->name);
+        free(new1->description);
+        free(new1);
         
         return NULL;
     }
 
-    strcpy(new->name, name);
-    strcpy(new->description, description);
+    strcpy(new1->name, name);
+    strcpy(new1->description, description);
 
-    new->properties = properties;
+    new1->properties = properties;
 
-    return new;
+    return new1;
 }
 struct item* destroy_item(struct item* item) {
     free(item->name);
