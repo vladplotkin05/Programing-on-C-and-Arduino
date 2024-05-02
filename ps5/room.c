@@ -40,23 +40,12 @@ struct room* destroy_room(struct room* room) {
     if (room == NULL) {
         return NULL;
     }
-    if (room->north != NULL) {
-        destroy_room(room->north);
-    }
-    if (room->south != NULL) {
-        destroy_room(room->south);
-    }
-    if (room->east != NULL) {
-        destroy_room(room->east);
-    }
-    if (room->west != NULL) {
-        destroy_room(room->west);
-    }
+    free(room->name);
+    free(room->description);
     if (room->items != NULL) {
         destroy_containers(room->items);
     }    
-    free (room);
-
+    free(room);
     return NULL;
 }
 void set_exits_from_room(struct room *room, struct room *north, struct room *south, struct room *east, struct room *west){
@@ -95,17 +84,15 @@ void show_room(const struct room* room) {
     }
 }
 void delete_item_from_room(struct room* room, struct item* item);
-void add_item_to_room(struct room* room, struct item* item);
-// void add_item_to_room(struct room* room, struct item* item) {
-//     if (room == NULL || item == NULL) {
-//         printf("Error: Invalid room or item.\n");
-//         return;
-//     }
-    
-//     if (room->num_items >= 99) {
-//         printf("Error: Room is full.\n");
-//         return;
-//     }
-//     room->items[room->num_items++] = item;
-// }
+void add_item_to_room(struct room* room, struct item* item) {
+    if (room == NULL || item == NULL) {
+        printf("Error: Invalid room or item.\n");
+        return;
+    }
+
+    struct container* new_item = create_container(room->items, ITEM, item);
+    if (room->items == NULL) {
+        room->items = new_item;
+    }
+}
 struct item* get_item_from_room(const struct room* room, const char* name);

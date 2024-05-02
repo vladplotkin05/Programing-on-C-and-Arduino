@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct backpack* create_backpack(const int capacity);struct backpack* create_backpack(const int capacity) {
+struct backpack* create_backpack(const int capacity) {
     struct backpack* new_backpack = (struct backpack*)malloc(sizeof(struct backpack));
     if (new_backpack == NULL) {
         return NULL;

@@ -24,6 +24,9 @@ struct item* key = create_item("ZLATY KLUC",
     help = destroy_command(help);
     
     struct game *game = create_game();
+
+    execute_command(game, help);
+    
     game = destroy_game(game);
 
     struct parser* parser = create_parser();

@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "game.h"
+#include <string.h>
+#include "world.h"
 
 void play_game(struct game* game);
 struct game* create_game() {
@@ -17,7 +19,7 @@ struct game* create_game() {
     }
     
     memory->state = PLAYING;
-    memory->world = NULL;
+    memory->world = create_world();
     memory->current_room = NULL;
     
     memory->backpack = create_backpack(10);
@@ -50,4 +52,34 @@ struct game* destroy_game(struct game* game) {
     return NULL;
 
 }
-void execute_command(struct game* game, struct command* command);
+void execute_command(struct game* game, struct command* command) {
+    if (game == NULL || command == NULL) {
+        return;
+    }
+    if(strcmp(command->name, "KONIEC") == 0){
+        game->state = GAMEOVER;
+    }
+    else if(strcmp(command->name, "RESTART") == 0){
+        game->state = RESTART;
+    }
+    else if(strcmp(command->name, "ZAPAD") == 0){
+        if (game->current_room->west != NULL) {
+            game->current_room = game->current_room->west;
+        }    
+    }
+    else if(strcmp(command->name, "JUH") == 0){
+        if (game->current_room->south != NULL) {
+            game->current_room = game->current_room->south;
+        }    
+    }
+    else if(strcmp(command->name, "SEVER") == 0){
+        if (game->current_room->north != NULL) {
+            game->current_room = game->current_room->north;
+        }    
+    }
+    else if(strcmp(command->name, "VYCHOD") == 0){
+        if (game->current_room->east != NULL) {
+            game->current_room = game->current_room->east;
+        }    
+    }
+}
