@@ -9,11 +9,11 @@ struct parser* destroy_parser(struct parser* parser) {
     }
     
     if (parser->history != NULL) {
-        destroy_container(parser->history);
+        destroy_containers(parser->history);
     }
     
     if (parser->commands != NULL) {
-        destroy_container(parser->commands);
+        destroy_containers(parser->commands);
     }
 
     free(parser);

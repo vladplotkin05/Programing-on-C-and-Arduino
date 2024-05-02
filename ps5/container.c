@@ -1,5 +1,7 @@
 #include "container.h"
 #include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 struct container* create_container(struct container* first, enum container_type type, void* entry);
 

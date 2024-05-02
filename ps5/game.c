@@ -11,7 +11,7 @@ struct game* destroy_game(struct game* game) {
         }
         destroy_parser(game->parser);
         if (game->world != NULL) {
-            destroy_container(game->world);
+            destroy_containers(game->world);
         }
         if(game->current_room != NULL) {
             destroy_room(game->current_room);

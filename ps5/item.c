@@ -9,7 +9,7 @@ struct item* create_item(char* name, char* description, unsigned int properties)
         return NULL;
     }
     if (strlen(name) == 0 || strlen(description) == 0) {
-        return 0;
+        return NULL;
     }
 
     struct item* new = (struct item*)malloc(sizeof(struct item));
@@ -26,6 +26,9 @@ struct item* create_item(char* name, char* description, unsigned int properties)
         
         return NULL;
     }
+
+    strcpy(new->name, name);
+    strcpy(new->description, description);
 
     new->properties = properties;
 
