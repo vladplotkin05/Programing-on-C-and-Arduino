@@ -50,28 +50,24 @@ struct container* destroy_containers(struct container* first) {
     if (first == NULL) {
         return NULL;
     }
-    if (first->next != NULL) {
-        destroy_containers(first->next);
-    }
+    
+    struct container* next = first->next;
+    
     if (first->type == ROOM) {
         destroy_room(first->room);
-        free(first);
-        return NULL;
     }
-    if (first->type == ITEM) {
+    else if (first->type == ITEM) {
         destroy_item(first->item);
-        free(first);
-        return NULL;
     }
-    if (first->type == COMMAND) {
+    else if (first->type == COMMAND) {
         destroy_command(first->command);
-        free(first);
-        return NULL;
-    }    
+    }
+    
     free(first);
 
-    return NULL;
+    return destroy_containers(next);
 }
+
 
 void* get_from_container_by_name(struct container *first, const char *name);
 

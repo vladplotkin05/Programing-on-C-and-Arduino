@@ -10,9 +10,11 @@ struct backpack* create_backpack(const int capacity) {
     }
     
     new_backpack->capacity = capacity;
+    new_backpack->size = 0;
 
     return new_backpack;
 }
+
 struct backpack* destroy_backpack(struct backpack* backpack) {
     if (backpack == NULL) {
         return NULL;

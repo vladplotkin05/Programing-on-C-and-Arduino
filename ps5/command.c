@@ -5,7 +5,7 @@
 #include <string.h>
 
 struct command* create_command(char* name, char* description, char* pattern, size_t nmatch) {
-    if (name == NULL || description == NULL || strlen(name) < 1 || strlen(description) < 1 || pattern == NULL || strlen(pattern) < 1) {
+    if (name == NULL || description == NULL || strlen(name) < 1 || strlen(description) < 1) {
         return NULL;
     }
 
@@ -29,7 +29,7 @@ struct command* create_command(char* name, char* description, char* pattern, siz
     }
     strcpy(command->description, description);
 
-    if (pattern != NULL) {
+    if (pattern != NULL && strlen(pattern) > 0) {
         if (regcomp(&command->preg, pattern, REG_EXTENDED | REG_ICASE) != 0) {
             free(command->name);
             free(command->description);
@@ -43,6 +43,7 @@ struct command* create_command(char* name, char* description, char* pattern, siz
     return command;
 }
 
+
 struct command* destroy_command(struct command* command) {
     if (command == NULL) {
         return NULL;
@@ -55,11 +56,12 @@ struct command* destroy_command(struct command* command) {
         free(command->description);
     }
     if (command->groups != NULL) {
-        for (int i = 0; i < command->nmatch; i++) {
-            free(command->groups[i]);
+        for (size_t i = 0; i < command->nmatch; i++) {
+            if (command->groups[i] != NULL) {
+                free(command->groups[i]);
+            }
         }
         free(command->groups);
-
     }    
     free(command);
 
