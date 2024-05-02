@@ -4,7 +4,7 @@
 #include <string.h>
 
 struct room* create_room(char *name, char *description) {
-    if (name == NULL || description == NULL) {
+    if (name == NULL || description == NULL || strlen(name) < 1 || strlen(description) < 1) {
         return NULL;
     }
     
