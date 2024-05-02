@@ -4,7 +4,7 @@
 #include <string.h>
 
 struct room* create_room(char *name, char *description) {
-    if (name == NULL || description == NULL) {
+    if (name == NULL || description == NULL || strlen(name) < 1 || strlen(description) < 1) {
         return NULL;
     }
     
@@ -101,7 +101,7 @@ void add_item_to_room(struct room* room, struct item* item);
 //         printf("Error: Invalid room or item.\n");
 //         return;
 //     }
-
+    
 //     if (room->num_items >= 99) {
 //         printf("Error: Room is full.\n");
 //         return;
