@@ -1,6 +1,8 @@
 #include "world.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+
 
 struct container* create_world(){
     struct room* room1 = create_room("Room 1", "Description 1");
@@ -74,11 +76,40 @@ struct container* create_world(){
 }
 
 
-struct container* add_room_to_world(struct container* world, struct room* room);
+struct container* add_room_to_world(struct container* world, struct room* room) {
+    if (world == NULL || room == NULL ) {
+        return NULL;
+    }
+    
+    if(world==NULL){
+        struct container* new_container = calloc(1,sizeof(struct container));
+        if (new_container == NULL) {
+            return 0; 
+        }
+        new_container->room = room;
+        new_container->next = NULL;
+        return new_container;
+    }
+    if(get_from_container_by_name(world, room->name) != NULL){
+        return NULL;
+    }
+    struct container* last = world;
+    while (last->next != NULL) {
+        last = last->next;
+    }
+    last->next->room = room;
+    
+    return world;
+}
 struct container* destroy_world(struct container* world) {
     if (world != NULL) {
         destroy_containers(world);
     }
     return NULL;
 }
-struct room* get_room(struct container* world, char* name);
+struct room* get_room(struct container* world, char* name) {
+    if (world == NULL || name == NULL) {
+        return NULL;
+    }
+    return get_from_container_by_name(world, name);
+}

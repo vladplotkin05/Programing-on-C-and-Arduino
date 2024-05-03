@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 struct container* create_container(struct container* first, enum container_type type, void* entry) {
     if (entry == NULL) {
@@ -71,6 +72,91 @@ struct container* destroy_containers(struct container* first) {
 }
 
 
-void* get_from_container_by_name(struct container *first, const char *name);
+void *get_from_container_by_name(struct container *first, const char *name) {
+    if (first == NULL || name == NULL || strlen(name) <= 0) {
+        return NULL;
+    }
 
-struct container* remove_container(struct container *first, void *entry);
+    struct container *last = first;
+    while (last->next != NULL) {
+        if (last->type == ROOM) {
+            if (strcmp(last->room->name, name) == 0) {
+                return last;
+            }
+        } else if (last->type == ITEM) {
+            if (strcmp(last->item->name, name) == 0) {
+                return last;
+            }
+        } else if (last->type == COMMAND) {
+            if (strcmp(last->command->name, name) == 0) {
+                return last;
+            }
+        } else if (last->type == TEXT) {
+            if (strcmp(last->text, name) == 0) {
+                return last;
+            }
+        }
+        last = last->next;
+    }
+    
+    return NULL;
+}
+
+
+struct container *remove_container(struct container *first, void *entry) {
+    if (first == NULL || entry == NULL) {
+        return first;
+    }
+
+    struct container *early = NULL;
+    struct container *temp = first;
+
+    while (temp != NULL) {
+        if (temp->type == ROOM) {
+            if (memcmp(temp, entry, sizeof(struct room)) == 0) {
+                if (early != NULL) {
+                    first = temp->next;
+                } else {
+                    early->next = temp->next;
+                }
+                free(temp);
+                return first;
+            }
+        } else if (temp->type == ITEM) {
+            if (memcmp(temp, entry, sizeof(struct item) ) == 0) {
+                if (early != NULL) {
+                    early->next = temp->next;
+                } else {
+                    first = temp->next;
+                }
+                free(temp);
+                return first;
+            }
+        } else if (temp->type == COMMAND) {
+            if (memcmp(temp, entry, sizeof(struct command) ) == 0) {
+                if (early != NULL) {
+                    early->next = temp->next;
+                } else {
+                    first = temp->next;
+                }
+                free(temp);
+                return first;
+            }
+        } else if (temp->type == TEXT) {
+            if (memcmp(temp, entry, strlen( (char*)entry) ) == 0) {
+                if (early != NULL) {
+                    early->next = temp->next;
+                } else {
+                    first = temp->next;
+                }
+                free(temp);
+                return first;
+            }
+        }
+
+        early = temp;
+        temp = temp->next;
+    }
+
+    return first;
+}

@@ -18,15 +18,16 @@ struct item* key = create_item("ZLATY KLUC",
     struct item *item = create_item("PLOTKIN", " VLAD", 5);
     struct backpack *backpack = create_backpack(3);
     destroy_backpack(backpack);
+    // add_item_to_backpack(backpack, key);
+    // delete_item_from_backpack(backpack, key);  
+    get_item_from_backpack(backpack, "zlaty klucik");
     destroy_item(item);
 
     struct command* help = create_command("POMOC", "Zobrazi zoznam vsetkych prikazov", "(POMOC)", 1);
     help = destroy_command(help);
     
     struct game *game = create_game();
-
     execute_command(game, help);
-    
     game = destroy_game(game);
 
     struct parser* parser = create_parser();
@@ -37,16 +38,21 @@ struct item* key = create_item("ZLATY KLUC",
 
     set_exits_from_room(home, NULL, NULL, garden, NULL);
     set_exits_from_room(garden, NULL, NULL, NULL, home);
-
+    get_item_from_room(home, "zlaty KLUC");
+    add_item_to_room(home, key);
+    delete_item_from_room(home, key);
     show_room(home);
     home = destroy_room(home);
     garden = destroy_room(garden);
 
     struct container *world = create_world();
+    get_room(world, "start");
+    add_room_to_world(world, home);
     world = destroy_world(world);
 
     struct room* example_room = create_room("Example Room", "This is an example room.");
     struct container *container = create_container(NULL, ROOM, example_room);
+    remove_container(container, example_room);
     container = destroy_containers(container);
     return 0;
 }
