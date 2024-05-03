@@ -12,13 +12,13 @@ struct item* create_item(char* name, char* description, unsigned int properties)
         return NULL;
     }
 
-    struct item* new1 = (struct item*)malloc(sizeof(struct item));
+    struct item* new1 = calloc(1, sizeof(struct item));
     if (new1 == NULL) {
         return NULL;
     }
 
-    new1->name = (char*)malloc(strlen(name) + 1);
-    new1->description = (char*)malloc(strlen(description) + 1);
+    new1->name = calloc(1, strlen(name) + 1);
+    new1->description = calloc(1, strlen(description) + 1);
     if (new1->name == NULL || new1->description == NULL) {
         free(new1->name);
         free(new1->description);

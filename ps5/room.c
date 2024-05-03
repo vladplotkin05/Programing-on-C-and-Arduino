@@ -8,19 +8,19 @@ struct room* create_room(char *name, char *description) {
         return NULL;
     }
     
-    struct room* memory1 = (struct room*)malloc(sizeof(struct room));
+    struct room* memory1 = calloc(1, sizeof(struct room));
     if (memory1 == NULL) {
         return NULL;
     }
     
-    memory1->name = (char*)malloc(strlen(name) + 1);
+    memory1->name = calloc(1, strlen(name) + 1);
     if (memory1->name == NULL) {
         free(memory1);
         return NULL;
     }
     strcpy(memory1->name, name);
     
-    memory1->description = (char*)malloc(strlen(description) + 1);
+    memory1->description = calloc(1, strlen(description) + 1);
     if (memory1->description == NULL) {
         free(memory1->name);
         free(memory1);

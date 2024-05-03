@@ -6,7 +6,7 @@
 
 struct game* create_game() {
     
-    struct game* memory1 = (struct game*)malloc(sizeof(struct game));
+    struct game* memory1 = calloc(1, sizeof(struct game));
     if (memory1 == NULL) {
         return NULL;
     }
@@ -50,6 +50,7 @@ struct game* destroy_game(struct game* game) {
             game->backpack = NULL;
         } 
         free(game);
+        game = NULL;
     }
     return NULL;
 }

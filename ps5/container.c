@@ -12,7 +12,7 @@ struct container* create_container(struct container* first, enum container_type 
         return NULL;
     }
 
-    struct container* memory2 = (struct container*)malloc(sizeof(struct container));
+    struct container* memory2 = calloc(1, sizeof(struct container));
     if (memory2 == NULL) {
         return NULL;
     }

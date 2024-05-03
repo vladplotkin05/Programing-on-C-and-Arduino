@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "parser.h"
+#include <string.h>
+
 
 struct parser* create_parser() {
-    struct parser* memory1 = (struct parser*)malloc(sizeof(struct parser));
+    struct parser* memory1 = calloc(1, sizeof(struct parser));
     if (memory1 == NULL) {
         return NULL;
     }
@@ -100,4 +102,5 @@ struct parser* destroy_parser(struct parser* parser) {
 
     return NULL;
 }
+
 struct command* parse_input(struct parser* parser, char* input);

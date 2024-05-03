@@ -9,19 +9,19 @@ struct command* create_command(char* name, char* description, char* pattern, siz
         return NULL;
     }
 
-    struct command* command = (struct command*)malloc(sizeof(struct command));
+    struct command* command = calloc(1, sizeof(struct command));
     if (command == NULL) {
         return NULL;
     }
 
-    command->name = (char*)malloc(strlen(name) + 1);
+    command->name = calloc(1, strlen(name) + 1);
     if (command->name == NULL) {
         free(command);
         return NULL;
     }
     strcpy(command->name, name);
 
-    command->description = (char*)malloc(strlen(description) + 1);
+    command->description = calloc(1, strlen(description) + 1);
     if (command->description == NULL) {
         free(command->name);
         free(command);

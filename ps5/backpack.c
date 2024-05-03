@@ -2,9 +2,10 @@
 #include "backpack.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 struct backpack* create_backpack(const int capacity) {
-    struct backpack* new_backpack = (struct backpack*)malloc(sizeof(struct backpack));
+    struct backpack* new_backpack = calloc(1, sizeof(struct backpack));
     if (new_backpack == NULL) {
         return NULL;
     }
