@@ -71,34 +71,33 @@ struct container* destroy_containers(struct container* first) {
     return destroy_containers(next);
 }
 
-
 void *get_from_container_by_name(struct container *first, const char *name) {
     if (first == NULL || name == NULL || strlen(name) <= 0) {
         return NULL;
     }
 
     struct container *last = first;
-    while (last->next != NULL) {
+    while (last != NULL) {
         if (last->type == ROOM) {
             if (strcmp(last->room->name, name) == 0) {
-                return last;
+                return last->room;
             }
         } else if (last->type == ITEM) {
             if (strcmp(last->item->name, name) == 0) {
-                return last;
+                return last->item;
             }
         } else if (last->type == COMMAND) {
             if (strcmp(last->command->name, name) == 0) {
-                return last;
+                return last->command;
             }
         } else if (last->type == TEXT) {
             if (strcmp(last->text, name) == 0) {
-                return last;
+                return last->text;
             }
         }
         last = last->next;
     }
-
+    
     return NULL;
 }
 
