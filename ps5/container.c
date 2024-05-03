@@ -62,7 +62,9 @@ struct container* destroy_containers(struct container* first) {
     else if (first->type == COMMAND) {
         destroy_command(first->command);
     }
-    
+    else if (first->type == TEXT) {
+        free(first->text);
+    }
     free(first);
 
     return destroy_containers(next);
