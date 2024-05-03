@@ -19,7 +19,7 @@ struct item* key = create_item("ZLATY KLUC",
     struct backpack *backpack = create_backpack(3);
     destroy_backpack(backpack);
     // add_item_to_backpack(backpack, key);
-    // delete_item_from_backpack(backpack, key);  
+    delete_item_from_backpack(backpack, key);  
     get_item_from_backpack(backpack, "zlaty klucik");
     destroy_item(item);
 

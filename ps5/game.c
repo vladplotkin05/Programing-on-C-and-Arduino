@@ -5,6 +5,7 @@
 #include "world.h"
 
 struct game* create_game() {
+
     struct game* memory1 = calloc(1, sizeof(struct game));
     if (memory1 == NULL) {
         return NULL;
@@ -18,32 +19,17 @@ struct game* create_game() {
     
     memory1->state = PLAYING;
     memory1->world = create_world();
-    if (memory1->world == NULL) {
-        destroy_parser(memory1->parser);
-        free(memory1);
-        return NULL;
-    }
-    
     memory1->current_room = create_room("VLAD", "PLOTKIn");
-    if (memory1->current_room == NULL) {
-        destroy_world(memory1->world);
-        destroy_parser(memory1->parser);
-        free(memory1);
-        return NULL;
-    }
     
     memory1->backpack = create_backpack(10);
     if (memory1->backpack == NULL) {
-        destroy_room(memory1->current_room);
-        destroy_world(memory1->world);
         destroy_parser(memory1->parser);
         free(memory1);
         return NULL;
     }
     
     return memory1;
-} 
-
+}
 
 struct game* destroy_game(struct game* game) {
     if (game != NULL) {

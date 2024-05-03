@@ -77,30 +77,42 @@ struct container* create_world(){
 
 
 struct container* add_room_to_world(struct container* world, struct room* room) {
-    if (world == NULL || room == NULL ) {
+    if (room == NULL) {
         return NULL;
     }
     
-    if(world==NULL){
-        struct container* new_container = calloc(1,sizeof(struct container));
+    if (world == NULL) {
+        struct container* new_container = calloc(1, sizeof(struct container));
         if (new_container == NULL) {
-            return 0; 
+            return NULL; 
         }
         new_container->room = room;
         new_container->next = NULL;
         return new_container;
     }
-    if(get_from_container_by_name(world, room->name) != NULL){
+    
+    if (get_from_container_by_name(world, room->name) != NULL) {
         return NULL;
     }
+    
     struct container* last = world;
     while (last->next != NULL) {
         last = last->next;
     }
-    last->next->room = room;
     
+    struct container* con = calloc(1, sizeof(struct container));
+    if (con == NULL) {
+        return NULL;
+    }
+    con->room = room;
+    con->next = NULL;
+    
+    last->next = con;
+
     return world;
 }
+
+
 struct container* destroy_world(struct container* world) {
     if (world != NULL) {
         destroy_containers(world);

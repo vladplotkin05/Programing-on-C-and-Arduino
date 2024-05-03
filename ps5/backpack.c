@@ -34,7 +34,17 @@ struct backpack* destroy_backpack(struct backpack* backpack) {
 bool add_item_to_backpack(struct backpack* backpack, struct item* item);
 
 
-void delete_item_from_backpack(struct backpack* backpack, struct item* item);
+void delete_item_from_backpack(struct backpack* backpack, struct item* item){
+    if (backpack == NULL || item == NULL) {
+        return;
+    }
+
+    if (get_from_container_by_name(backpack->items, item->name) != NULL){
+        backpack->size--;
+        backpack->items = remove_container(backpack->items, item);
+    }
+    
+}
 
 struct item* get_item_from_backpack(const struct backpack* backpack, char* name) {
     if (backpack == NULL || name == NULL) {
