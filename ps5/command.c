@@ -56,12 +56,11 @@ struct command* destroy_command(struct command* command) {
         free(command->description);
     }
     if (command->groups != NULL) {
-        for (size_t i = 0; i < command->nmatch; i++) {
-            if (command->groups[i] != NULL) {
-                free(command->groups[i]);
-            }
+        for (int i = 0; i < command->nmatch; i++) {
+            free(command->groups[i]);
         }
         free(command->groups);
+
     }    
     free(command);
 

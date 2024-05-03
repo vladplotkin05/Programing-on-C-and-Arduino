@@ -19,7 +19,7 @@ struct game* create_game() {
     
     memory1->state = PLAYING;
     memory1->world = create_world();
-    memory1->current_room = create_room();
+    memory1->current_room = create_room("VLAD", "PLOTKIn");
     
     memory1->backpack = create_backpack(10);
     if (memory1->backpack == NULL) {
