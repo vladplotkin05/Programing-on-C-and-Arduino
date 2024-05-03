@@ -98,7 +98,7 @@ void *get_from_container_by_name(struct container *first, const char *name) {
         }
         last = last->next;
     }
-    
+
     return NULL;
 }
 
@@ -113,17 +113,17 @@ struct container *remove_container(struct container *first, void *entry) {
 
     while (temp != NULL) {
         if (temp->type == ROOM) {
-            if (memcmp(temp, entry, sizeof(struct room)) == 0) {
+            if (memcmp(temp->room, entry, sizeof(struct room)) == 0) {
                 if (early != NULL) {
-                    first = temp->next;
-                } else {
                     early->next = temp->next;
+                } else {
+                    first = temp->next;
                 }
                 free(temp);
                 return first;
             }
         } else if (temp->type == ITEM) {
-            if (memcmp(temp, entry, sizeof(struct item) ) == 0) {
+            if (memcmp(temp->item, entry, sizeof(struct item)) == 0) {
                 if (early != NULL) {
                     early->next = temp->next;
                 } else {
@@ -133,7 +133,7 @@ struct container *remove_container(struct container *first, void *entry) {
                 return first;
             }
         } else if (temp->type == COMMAND) {
-            if (memcmp(temp, entry, sizeof(struct command) ) == 0) {
+            if (memcmp(temp->command, entry, sizeof(struct command)) == 0) {
                 if (early != NULL) {
                     early->next = temp->next;
                 } else {
@@ -143,12 +143,13 @@ struct container *remove_container(struct container *first, void *entry) {
                 return first;
             }
         } else if (temp->type == TEXT) {
-            if (memcmp(temp, entry, strlen( (char*)entry) ) == 0) {
+            if (strcmp(temp->text, (char *)entry) == 0) {
                 if (early != NULL) {
                     early->next = temp->next;
                 } else {
                     first = temp->next;
                 }
+                free(temp->text);
                 free(temp);
                 return first;
             }
@@ -160,3 +161,4 @@ struct container *remove_container(struct container *first, void *entry) {
 
     return first;
 }
+
