@@ -112,7 +112,7 @@ struct container *remove_container(struct container *first, void *entry) {
 
     while (temp != NULL) {
         if (temp->type == ROOM) {
-            if (memcmp(temp->room, entry, sizeof(struct room)) == 0) {
+            if (temp->room == entry) {
                 if (early != NULL) {
                     early->next = temp->next;
                 } else {
@@ -122,7 +122,7 @@ struct container *remove_container(struct container *first, void *entry) {
                 return first;
             }
         } else if (temp->type == ITEM) {
-            if (memcmp(temp->item, entry, sizeof(struct item)) == 0) {
+            if (temp->item == entry) {
                 if (early != NULL) {
                     early->next = temp->next;
                 } else {
@@ -132,7 +132,7 @@ struct container *remove_container(struct container *first, void *entry) {
                 return first;
             }
         } else if (temp->type == COMMAND) {
-            if (memcmp(temp->command, entry, sizeof(struct command)) == 0) {
+            if (temp->command == entry) {
                 if (early != NULL) {
                     early->next = temp->next;
                 } else {
@@ -160,4 +160,5 @@ struct container *remove_container(struct container *first, void *entry) {
 
     return first;
 }
+
 
