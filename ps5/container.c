@@ -123,9 +123,7 @@ struct container *remove_container(struct container *first, void *entry) {
                 } else {
                     first = temp->next;
                 }
-                struct container *too_free = temp;
-                temp = temp->next;
-                free(too_free);
+                free(temp);
                 return first;
             }
         } else if (temp->type == TEXT) {
@@ -136,10 +134,9 @@ struct container *remove_container(struct container *first, void *entry) {
                     first = temp->next;
                 }
                 free(temp->text);
-                struct container *too_free = temp;
-                temp = temp->next;
-                free(too_free);
-                return first;
+                struct container *next_temp = temp->next;
+                free(temp);
+                return next_temp;
             }
         }
         early = temp;
@@ -147,5 +144,6 @@ struct container *remove_container(struct container *first, void *entry) {
     }
     return first;
 }
+
 
 

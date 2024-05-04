@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include "parser.h"
 #include <string.h>
-
+#include <ctype.h>
 
 struct parser* create_parser() {
     struct parser* memory1 = calloc(1, sizeof(struct parser));
@@ -103,4 +103,33 @@ struct parser* destroy_parser(struct parser* parser) {
     return NULL;
 }
 
-struct command* parse_input(struct parser* parser, char* input);
+struct command* parse_input(struct parser* parser, char* input) {
+    if (parser == NULL || input == NULL) {
+        return NULL;
+    }
+    
+    char* cutting_input = calloc(strlen(input) + 1, sizeof(char));
+    if (cutting_input == NULL) {
+        return NULL;
+    }
+    
+    int i = 0, j = 0;
+    while (input[i]) {
+        if (!isspace((unsigned char)input[i])) {
+            cutting_input[j++] = input[i];
+        }
+        i++;
+    }
+    cutting_input[j] = '\0';
+
+    for (int v = 0; cutting_input[v]; v++) {
+        cutting_input[v] = (char)toupper((unsigned char)cutting_input[v]);
+    }
+
+    struct command* cmd = (struct command*) get_from_container_by_name(parser->commands, cutting_input);
+
+    free(cutting_input);
+
+    return cmd;
+}
+

@@ -30,8 +30,26 @@ struct backpack* destroy_backpack(struct backpack* backpack) {
     return NULL;
 }
 
+bool add_item_to_backpack(struct backpack* backpack, struct item* item) {
+    if (backpack == NULL || item == NULL || backpack->size >= backpack->capacity) {
+        return false;
+    }
+    
+    if ((item->properties & MOVABLE)) {
+        return true;
+    }
 
-bool add_item_to_backpack(struct backpack* backpack, struct item* item);
+    struct container* con = create_container(backpack->items, ITEM, item);
+    if (con == NULL) {
+        return false;
+    }
+
+    backpack->items = con;
+    backpack->size++;
+
+    return true;
+}
+
 
 
 void delete_item_from_backpack(struct backpack* backpack, struct item* item){

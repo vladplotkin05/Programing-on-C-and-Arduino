@@ -15,10 +15,10 @@ struct item* key = create_item("ZLATY KLUC",
     MOVABLE | USABLE );
     key = destroy_item(key);
 
-    struct item *item = create_item("PLOTKIN", " VLAD", 5);
+    struct item *item = create_item("PLOTKIN", " VLAD", 3);
     struct backpack *backpack = create_backpack(3);
     destroy_backpack(backpack);
-    // add_item_to_backpack(backpack, key);
+    add_item_to_backpack(backpack, key);
     delete_item_from_backpack(backpack, key);  
     get_item_from_backpack(backpack, "zlaty klucik");
     destroy_item(item);
@@ -31,6 +31,7 @@ struct item* key = create_item("ZLATY KLUC",
     game = destroy_game(game);
 
     struct parser* parser = create_parser();
+    parse_input(parser, "     VERZIA   ");
     parser = destroy_parser(parser);
 
     struct room* home = create_room("start", "Nachadzas sa v chyzi svarneho suhaja. Na vychode sa nachadzaju dvere veduce z chyze von.");
