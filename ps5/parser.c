@@ -4,6 +4,7 @@
 #include <string.h>
 #include <ctype.h>
 
+
 struct parser* create_parser() {
     struct parser* memory1 = calloc(1, sizeof(struct parser));
     if (memory1 == NULL) {
@@ -118,9 +119,12 @@ struct command* parse_input(struct parser* parser, char* input) {
         if (!isspace((unsigned char)input[i])) {
             cutting_input[j++] = input[i];
         }
+        else if (j > 0 && !isspace((unsigned char)cutting_input[j - 1])) {
+            cutting_input[j++] = ' ';
+        }
         i++;
     }
-    cutting_input[j] = '\0';
+    cutting_input[j - 1] = '\0';
 
     for (int v = 0; cutting_input[v]; v++) {
         cutting_input[v] = (char)toupper((unsigned char)cutting_input[v]);
@@ -132,4 +136,3 @@ struct command* parse_input(struct parser* parser, char* input) {
 
     return cmd;
 }
-

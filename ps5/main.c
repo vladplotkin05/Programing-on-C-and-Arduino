@@ -31,7 +31,7 @@ struct item* key = create_item("ZLATY KLUC",
     game = destroy_game(game);
 
     struct parser* parser = create_parser();
-    parse_input(parser, "     VERZIA   ");
+    parse_input(parser, "ROZHLIADNI SA");
     parser = destroy_parser(parser);
 
     struct room* home = create_room("start", "Nachadzas sa v chyzi svarneho suhaja. Na vychode sa nachadzaju dvere veduce z chyze von.");

@@ -34,10 +34,6 @@ bool add_item_to_backpack(struct backpack* backpack, struct item* item) {
     if (backpack == NULL || item == NULL || backpack->size >= backpack->capacity) {
         return false;
     }
-    
-    if ((item->properties & MOVABLE)) {
-        return true;
-    }
 
     struct container* con = create_container(backpack->items, ITEM, item);
     if (con == NULL) {

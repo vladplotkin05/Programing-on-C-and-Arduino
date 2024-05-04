@@ -127,16 +127,15 @@ struct container *remove_container(struct container *first, void *entry) {
                 return first;
             }
         } else if (temp->type == TEXT) {
-            if (strcmp(temp->text, (char *)entry) == 0) {
+            if (temp->text == entry) {
                 if (early != NULL) {
                     early->next = temp->next;
                 } else {
                     first = temp->next;
                 }
                 free(temp->text);
-                struct container *next_temp = temp->next;
                 free(temp);
-                return next_temp;
+                return first;
             }
         }
         early = temp;
@@ -144,6 +143,7 @@ struct container *remove_container(struct container *first, void *entry) {
     }
     return first;
 }
+
 
 
 
