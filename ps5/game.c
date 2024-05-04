@@ -21,13 +21,13 @@ struct game* create_game() {
     memory1->world = create_world();
     memory1->current_room = create_room("VLAD", "PLOTKIn");
     
-    memory1->backpack = create_backpack(10);
+    memory1->backpack = create_backpack(1);
     if (memory1->backpack == NULL) {
         destroy_parser(memory1->parser);
+        free(memory1->current_room);
         free(memory1);
         return NULL;
     }
-    
     return memory1;
 }
 
