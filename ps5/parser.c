@@ -104,11 +104,12 @@ struct parser* destroy_parser(struct parser* parser) {
     return NULL;
 }
 
+
 struct command* parse_input(struct parser* parser, char* input) {
-    if (parser == NULL || input == NULL) {
+    if (input == NULL || parser == NULL) {
         return NULL;
     }
-    
+
     char* cutting_input = calloc(strlen(input) + 1, sizeof(char));
     if (cutting_input == NULL) {
         return NULL;
@@ -124,15 +125,21 @@ struct command* parse_input(struct parser* parser, char* input) {
         }
         i++;
     }
-    cutting_input[j - 1] = '\0';
-
+    if(!isalpha(cutting_input[j - 1])){
+         cutting_input[j - 1] = '\0';
+    }
+    else{
+        cutting_input[j] = '\0';
+    }
     for (int v = 0; cutting_input[v]; v++) {
         cutting_input[v] = (char)toupper((unsigned char)cutting_input[v]);
     }
-
     struct command* cmd = (struct command*) get_from_container_by_name(parser->commands, cutting_input);
 
     free(cutting_input);
 
     return cmd;
+
 }
+
+
