@@ -101,44 +101,31 @@ void *get_from_container_by_name(struct container *first, const char *name) {
     return NULL;
 }
 
-
 struct container *remove_container(struct container *first, void *entry) {
     if (first == NULL || entry == NULL) {
         return first;
     }
-
     struct container *early = NULL;
     struct container *temp = first;
-
     while (temp != NULL) {
-        if (temp->type == ROOM) {
-            if (temp->room == entry) {
-                if (early != NULL) {
-                    early->next = temp->next;
-                } else {
-                    first = temp->next;
-                }
-                free(temp);
-                return first;
+        if (temp->type == ROOM || temp->type == ITEM || temp->type == COMMAND) {
+            void *temp_entry = NULL;
+            if (temp->type == ROOM) {
+                temp_entry = temp->room;
+            } else if (temp->type == ITEM) {
+                temp_entry = temp->item;
+            } else if (temp->type == COMMAND) {
+                temp_entry = temp->command;
             }
-        } else if (temp->type == ITEM) {
-            if (temp->item == entry) {
+            if (temp_entry == entry) {
                 if (early != NULL) {
                     early->next = temp->next;
                 } else {
                     first = temp->next;
                 }
-                free(temp);
-                return first;
-            }
-        } else if (temp->type == COMMAND) {
-            if (temp->command == entry) {
-                if (early != NULL) {
-                    early->next = temp->next;
-                } else {
-                    first = temp->next;
-                }
-                free(temp);
+                struct container *too_free = temp;
+                temp = temp->next;
+                free(too_free);
                 return first;
             }
         } else if (temp->type == TEXT) {
@@ -149,15 +136,15 @@ struct container *remove_container(struct container *first, void *entry) {
                     first = temp->next;
                 }
                 free(temp->text);
-                free(temp);
+                struct container *too_free = temp;
+                temp = temp->next;
+                free(too_free);
                 return first;
             }
         }
-
         early = temp;
         temp = temp->next;
     }
-
     return first;
 }
 
