@@ -18,24 +18,16 @@ struct game* create_game() {
     }
     
     memory1->state = PLAYING;
-    struct room* example_room = create_room("Example Room", "This is an example room.");
-    memory1->world = create_container(NULL, ROOM, example_room);
-    if (memory1->world == NULL) {
-        destroy_parser(memory1->parser);
-        free(memory1);
-        return NULL;
-    }
+    memory1->world = create_world();
     memory1->current_room = create_room("VLAD", "PLOTKIn");
     
     memory1->backpack = create_backpack(3);
     if (memory1->backpack == NULL) {
         destroy_parser(memory1->parser);
-        destroy_containers(memory1->world);
+        free(memory1->current_room);
         free(memory1);
         return NULL;
     }
-
-    memory1->current_room = NULL;
     return memory1;
 }
 
@@ -67,9 +59,7 @@ void execute_command(struct game* game, struct command* command) {
     if (game == NULL || command == NULL) {
         return;
     }
-    if (command->name == NULL) {
-        return;
-    }
+
     if (strcmp(command->name, "KONIEC") == 0) {
         game->state = GAMEOVER;
     }
