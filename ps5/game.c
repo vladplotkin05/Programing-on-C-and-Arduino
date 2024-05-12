@@ -5,7 +5,6 @@
 #include "world.h"
 
 struct game* create_game() {
-
     struct game* memory1 = calloc(1, sizeof(struct game));
     if (memory1 == NULL) {
         return NULL;
