@@ -48,7 +48,7 @@ struct room* destroy_room(struct room* room) {
     free(room);
     return NULL;
 }
-void set_exits_from_room(struct room *room, struct room *north, struct room *south, struct room *east, struct room *west){
+void set_exits_from_room(struct room *room, struct room *north, struct room *south, struct room *east, struct room *west) {
     if (room != NULL) {
         room->north = north;
         room->south = south;

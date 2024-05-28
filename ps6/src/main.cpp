@@ -1,93 +1,85 @@
 #include <Arduino.h>
-
+#include "config.h"
+#include "lcd_wrapper.h"
 #include "rtc_wrapper.h"
 #include "sensors.h"
-#include "lcd_wrapper.h"
 #include "states.h"
-#include "config.h"
+#include "bigNumbers.h"
 
+void setup() {
+  // needed from original main() function
+  init();
 
-/**
- * Holds combination of pressed buttons.
- */
-volatile byte btn_state;
+  Serial.begin(9600);
+  // while(!Serial.available()){
+  //     delay(100);
+  // }
+  pinMode(BTN1_PIN, INPUT);
+  pinMode(BTN2_PIN, INPUT);
+  pinMode(BTN3_PIN, INPUT);
+  pinMode(BTN4_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
+  pinMode(LED_PIN, OUTPUT);
 
+  // attachInterrupt(digitalPinToInterrupt(2), on_button_press, RISING);
 
-/**
- * ISR for button press.
- *
- * This function is executed, when button is pressed. The global variable
- * `btn_state` is then set according to the combination of pressed buttons.
- */
-void on_button_press(){
-    btn_state = 0;
-
-    if( digitalRead(BTN1_PIN) == HIGH) {
-        btn_state |= BTN1_PRESSED;
-    }
-
-    if(digitalRead(BTN2_PIN) == HIGH){
-        btn_state |= BTN2_PRESSED;
-    }
-
-    if(digitalRead(BTN3_PIN) == HIGH){
-        btn_state |= BTN3_PRESSED;
-    }
-
-    if(digitalRead(BTN4_PIN) == HIGH){
-        btn_state |= BTN4_PRESSED;
-    }
+  // init alarm clock modules
+  lcd_init();
+  clock_init();
+  sensors_init();
 }
-
-
-void setup(){
-    // needed from original main() function
-    init();
-
-    Serial.begin(9600);
-    // while(!Serial.available()){
-    //     delay(100);
-    // }
-
-    pinMode(BTN1_PIN, INPUT);
-    pinMode(BTN2_PIN, INPUT);
-    pinMode(BTN3_PIN, INPUT);
-    pinMode(BTN4_PIN, INPUT);
-
-    attachInterrupt(digitalPinToInterrupt(2), on_button_press, RISING);
-
-    // init alarm clock modules
-    lcd_init();
-    clock_init();
-    sensors_init();
-}
-
 
 int main() {
-    setup();
+  setup();
+  // init
 
-    // init
-    enum state state = CLOCK;
-
-    // main loop
-    for(;;){
-        // in loop()
-        switch(state){
-            case CLOCK:
-                state = state_clock();
-                break;
-
-            case SHOW_ENV:
-                state = state_show_env();
-                break;
-
-            case FACTORY_RESET:
-                state = state_factory_reset();
-                break;
-
-            case SHOW_DATE:
-                state = state_show_date();
-                break;
-        }
+  enum state state = CLOCK;
+  int hour = 0, minutes = 0;
+  // main loop
+  // in loop()
+  for (;;) {
+    switch (state) {
+    case CLOCK: {
+      lcd_clear();
+      state = state_clock(&hour, &minutes);
     }
+
+    break;
+
+    case SHOW_ENV: {
+      lcd_clear();
+      state = state_show_env(&hour, &minutes);
+    }
+
+    break;
+
+    case FACTORY_RESET: {
+      lcd_clear();
+      state = state_factory_reset(&hour, &minutes);
+    }
+
+    break;
+
+    case ALARM: {
+      lcd_clear();
+      state = state_alarm(&hour, &minutes);
+    }
+
+    break;
+
+    case SHOW_DATE: {
+      lcd_clear();
+      state = state_show_date(&hour, &minutes);
+    }
+
+    break;
+
+    case TIMER: {
+      lcd_clear();
+      state = state_timer(&hour, &minutes);
+    }
+
+    break;
+    }
+  }
 }

@@ -37,7 +37,7 @@ void lcd_set_cursor(int y, int x);
  */
 void lcd_print(char* text);
 
-
+void lcd_print_char(char text);
 /**
  * Set cursor to given positition and print text
  *

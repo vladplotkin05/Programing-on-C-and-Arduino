@@ -1,24 +1,25 @@
-#define DHT_PIN 8
+#define DHT_PIN 12
 
 #define RTC_CLK_PIN 5
 #define RTC_DAT_PIN 4
-#define RTC_RST_PIN 9
+#define RTC_RST_PIN 2
 
 #define BUZZER_PIN 6
 
 #define LCD_SDA_PIN A4
 #define LCD_SCL_PIN A5
 
-#define BTN1_PIN 7
+#define LED_PIN 7
+#define BTN1_PIN 11
 #define BTN2_PIN 10
-#define BTN3_PIN 11
-#define BTN4_PIN 12
+#define BTN3_PIN 9
+#define BTN4_PIN 8
 
 #define BTN1_PRESSED 0b00000001
 #define BTN2_PRESSED 0b00000010
 #define BTN3_PRESSED 0b00000100
 #define BTN4_PRESSED 0b00001000
-
+#define LIGHT_REZ A3
 // interval for reading the values from sensors
 #define SENSORS_READ_INTERVAL 1 * 60
 

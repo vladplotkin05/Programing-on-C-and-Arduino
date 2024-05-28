@@ -2,9 +2,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+
 double mm(char num[1000000]) {
     double sum = 0;
-    for(int i = 0; i < strlen(num); i++){
+    for(int i = 0; i < strlen(num); i++) {
       sum += num[i] - '0';
     }
     if(sum >= 10) {

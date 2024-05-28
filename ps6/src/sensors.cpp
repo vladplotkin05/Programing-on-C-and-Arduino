@@ -1,7 +1,16 @@
 #include "sensors.h"
+#include <DHT.h>
 
-void sensors_init();
+DHT dht(12, DHT11);
 
-float get_temperature();
+void sensors_init() {
+    dht.begin();
+}
 
-int get_humidity();
+float get_temperature() {
+    return dht.readTemperature();
+}
+
+int get_humidity() {
+    return dht.readHumidity();
+}

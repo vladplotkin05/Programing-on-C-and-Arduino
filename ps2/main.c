@@ -1,12 +1,13 @@
-#include<stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
-#include<math.h>
-#include<stdbool.h>
+#include <math.h>
+#include <stdbool.h>
+#include <string.h>
 #include "k.h"
-#include<string.h>
-#include"hof.h"
-#include"ui.h"
-int main(){
+#include "hof.h"
+#include "ui.h"
+
+int main() {
     struct game game = {
     .board = {
         {'A', 'B', 'C', 'D'},

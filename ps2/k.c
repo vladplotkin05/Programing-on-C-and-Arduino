@@ -182,7 +182,7 @@ bool is_move_possible(const struct game game){
 bool is_game_won(const struct game game){
     for(int i = 0; i < SIZE; i++){
         for(int j = 0; j < SIZE; j++){
-            if(game.board[i][j]==75){
+            if(game.board[i][j] == 75){
                 return true;
             }
         }

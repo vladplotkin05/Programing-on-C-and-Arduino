@@ -6,8 +6,8 @@
 
 void render(const struct game game){
     start_color();
- init_pair(13, 226, 2);
-   wbkgd(stdscr, COLOR_PAIR(13));
+    init_pair(13, 226, 2);
+    wbkgd(stdscr, COLOR_PAIR(13));
         init_pair(0, 226, BACK_COLOR);
         init_pair(1, COLOR_RED, BACK_COLOR);
         init_pair(2, COLOR_GREEN, BACK_COLOR);
